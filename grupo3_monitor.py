@@ -165,6 +165,7 @@ JS_EXTRAIR = r"""
       preco_original: precos[1] || '',
       status: limpa(folha.textContent).slice(0, 120),
       link,
+      oferta_id: oferta ? oferta.getAttribute('data-offer-id') : '',
       imagem: img ? (img.currentSrc || img.src || '') : '',
     });
   }
@@ -205,8 +206,37 @@ def passa_filtros(item):
     return True
 
 
+def link_direto(item, convites):
+    """Troca o link da página do site pelo link que entra direto no grupo."""
+    link = item.get("link", "")
+    # Nerd Ofertas: botão "Entrar no grupo" da página do produto
+    m = re.search(r"nerdofertas\.com/compraemgrupo/p/(\d+)", link)
+    if m:
+        return f"https://nerdofertas.com/compraemgrupo/api/go/{m.group(1)}?from=0"
+    # Achou.pro: link de convite que veio junto com a lista de grupos
+    oid = item.get("oferta_id")
+    if oid and convites.get(oid):
+        return convites[oid]
+    return link
+
+
 def varrer_site(contexto, site):
     pagina = contexto.new_page()
+    convites = {}   # id da oferta -> link de convite do grupo (Achou.pro)
+
+    def guardar_convites(resp):
+        try:
+            if "json" not in resp.headers.get("content-type", ""):
+                return
+            dados = resp.json()
+        except Exception:
+            return
+        if isinstance(dados, dict) and isinstance(dados.get("offers"), list):
+            for o in dados["offers"]:
+                if isinstance(o, dict) and o.get("public_id") and o.get("affiliate_url"):
+                    convites[o["public_id"]] = o["affiliate_url"]
+
+    pagina.on("response", guardar_convites)
     try:
         pagina.goto(site["url"], wait_until="domcontentloaded", timeout=45000)
         try:
@@ -225,6 +255,7 @@ def varrer_site(contexto, site):
         itens = pagina.evaluate(JS_EXTRAIR, PADRAO_FALTA_1)
         for i in itens:
             i["site"] = site["nome"]
+            i["link"] = link_direto(i, convites)
         return itens
     finally:
         pagina.close()
