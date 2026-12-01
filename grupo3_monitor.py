@@ -40,7 +40,7 @@ from pathlib import Path
 SITES = [
     {"nome": "Nerd Ofertas",   "url": "https://nerdofertas.com/compraemgrupo/", "ativo": True},
     {"nome": "Achou.pro",      "url": "https://achou.pro/grupos/",               "ativo": True},
-    {"nome": "GroupBuyFinder", "url": "https://app.groupbuyfinder.com/home",     "ativo": True, "login": True},
+    {"nome": "GroupBuyFinder", "url": "https://app.groupbuyfinder.com/home",     "ativo": True, "tipo": "groupbuyfinder"},
     # Tópico do Pelando: comentários com "falta 1" + link. Costuma ter muito
     # comentário antigo (grupo já fechado), por isso vem desligado.
     {"nome": "Pelando (tópico)", "url": "https://www.pelando.com.br/t/grupo-3-aliexpress-4726", "ativo": False},
@@ -261,6 +261,134 @@ def varrer_site(contexto, site):
         pagina.close()
 
 
+# ---------------------------------------------------------------------
+# GroupBuyFinder: app em Flutter (desenha a tela como imagem). A lista
+# vem com quantas pessoas já entraram; o link do grupo só aparece quando
+# se toca no card, então o programa toca nos grupos com 1 vaga, um por um.
+# ---------------------------------------------------------------------
+GBF_SEGUNDOS = 100          # tempo máximo por varredura abrindo cards
+
+JS_GBF_CARDS = """() => [...document.querySelectorAll('flt-semantics[role=group]')].map(e => {
+  const r = e.getBoundingClientRect();
+  return {t: (e.innerText || e.getAttribute('aria-label') || '').replace(/\\s+/g, ' '),
+          x: r.x + r.width / 2, y: r.y + 40, w: r.width, h: r.height};
+}).filter(c => c.w > 150 && c.w < 200 && c.h > 150 && c.y > 80 && c.y < 820)"""
+
+
+def _brl(v):
+    try:
+        return "R$ " + f"{float(v):,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    except Exception:
+        return ""
+
+
+def varrer_groupbuyfinder(contexto, site, cache):
+    pagina = contexto.new_page()
+    pagina.set_viewport_size({"width": 400, "height": 850})
+    lista, detalhes = {}, {}
+
+    def ouvir(resp):
+        if "api.groupbuyfinder.com" not in resp.url:
+            return
+        try:
+            dados = resp.json()
+        except Exception:
+            return
+        if "/api/v2/offers?" in resp.url and isinstance(dados, dict):
+            for o in dados.get("items", []) or []:
+                if isinstance(o, dict) and "id" in o:
+                    lista[o["id"]] = o
+        m = re.search(r"/api/v2/offers/(\d+)$", resp.url)
+        if m and isinstance(dados, dict):
+            detalhes[int(m.group(1))] = dados
+
+    pagina.on("response", ouvir)
+    try:
+        pagina.goto(site["url"], wait_until="domcontentloaded", timeout=45000)
+        pagina.wait_for_timeout(8000)
+        ph = pagina.locator("flt-semantics-placeholder")      # liga a leitura de tela
+        if ph.count():
+            ph.first.click(force=True)
+            pagina.wait_for_timeout(2000)
+        for txt in ["Recusar", "Pular"]:                        # cookies e apresentação
+            loc = pagina.get_by_text(txt, exact=True)
+            if loc.count():
+                loc.first.click(force=True)
+                pagina.wait_for_timeout(3000)
+        vagas = pagina.get_by_text("Vagas", exact=True)          # ordena: quase cheios primeiro
+        if vagas.count():
+            vagas.first.click(force=True)
+            pagina.wait_for_timeout(5000)
+
+        agora_utc = datetime.now(timezone.utc)
+
+        def aberto_1vaga(o):
+            if (o.get("targetGroupSize") or 3) - (o.get("currentGroupSize") or 0) != 1:
+                return False
+            try:
+                exp = datetime.fromisoformat(str(o.get("expiresAt")).replace("Z", "+00:00"))
+                return exp > agora_utc
+            except Exception:
+                return True
+
+        inicio = time.time()
+        vistos = set()
+        sem_novidade = 0
+        while time.time() - inicio < GBF_SEGUNDOS and sem_novidade < 6:
+            clicou = False
+            for c in pagina.evaluate(JS_GBF_CARDS):
+                o = next((o for o in lista.values()
+                          if o["id"] not in vistos and o.get("title", "")[:30] and o["title"][:30] in c["t"]), None)
+                if not o:
+                    continue
+                vistos.add(o["id"])
+                if not aberto_1vaga(o) or str(o["id"]) in cache:
+                    continue
+                pagina.mouse.click(c["x"], c["y"])
+                for _ in range(20):
+                    if o["id"] in detalhes:
+                        break
+                    pagina.wait_for_timeout(250)
+                link = (detalhes.get(o["id"]) or {}).get("link")
+                if link:
+                    cache[str(o["id"])] = link
+                pagina.go_back()
+                pagina.wait_for_timeout(1200)
+                if not pagina.evaluate(JS_GBF_CARDS):
+                    pagina.keyboard.press("Escape")
+                    pagina.wait_for_timeout(1200)
+                clicou = True
+                break
+            if not clicou:
+                antes = len(vistos)
+                pagina.mouse.move(200, 600)
+                pagina.mouse.wheel(0, 600)
+                pagina.wait_for_timeout(1200)
+                sem_novidade = sem_novidade + 1 if len(vistos) == antes else 0
+
+        itens = []
+        for o in lista.values():
+            link = cache.get(str(o["id"]))
+            if not aberto_1vaga(o) or not link:
+                continue
+            itens.append({
+                "titulo": (o.get("title") or "")[:200],
+                "preco": _brl(o.get("price")),
+                "preco_original": _brl(o.get("originalPrice")) if o.get("originalPrice") else "",
+                "status": f"Falta 1 pessoa ({o.get('currentGroupSize')}/{o.get('targetGroupSize')})",
+                "link": link,
+                "imagem": o.get("imageUrl") or "",
+                "site": site["nome"],
+            })
+        # não deixa o cache crescer para sempre
+        if len(cache) > 3000:
+            for k in list(cache)[:-2000]:
+                del cache[k]
+        return itens
+    finally:
+        pagina.close()
+
+
 def carregar_estado():
     try:
         return json.loads(ESTADO.read_text(encoding="utf-8"))
@@ -363,7 +491,10 @@ def ciclo(contexto, estado):
     todos, erros = [], []
     for site in [s for s in SITES if s.get("ativo", True)]:
         try:
-            itens = varrer_site(contexto, site)
+            if site.get("tipo") == "groupbuyfinder":
+                itens = varrer_groupbuyfinder(contexto, site, estado.setdefault("_links", {}))
+            else:
+                itens = varrer_site(contexto, site)
             log(f"{site['nome']}: {len(itens)} com falta de 1")
             todos.extend(itens)
         except Exception as e:
@@ -386,7 +517,8 @@ def ciclo(contexto, estado):
             novos.append(it)
         estado[k]["ultimo"] = agora
     # esquece o que sumiu há mais de 1 dia
-    for k in [k for k, v in estado.items() if agora - v.get("ultimo", 0) > 86400]:
+    for k in [k for k, v in estado.items()
+              if not k.startswith("_") and agora - v.get("ultimo", 0) > 86400]:
         del estado[k]
 
     salvar_estado(estado)
