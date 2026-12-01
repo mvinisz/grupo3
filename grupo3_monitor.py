@@ -308,8 +308,12 @@ def varrer_groupbuyfinder(contexto, site, cache):
         pagina.wait_for_timeout(8000)
         ph = pagina.locator("flt-semantics-placeholder")      # liga a leitura de tela
         if ph.count():
-            ph.first.click(force=True)
-            pagina.wait_for_timeout(2000)
+            try:
+                ph.first.dispatch_event("click")
+            except Exception:
+                ph.first.focus()
+                pagina.keyboard.press("Enter")
+            pagina.wait_for_timeout(2500)
         for txt in ["Recusar", "Pular"]:                        # cookies e apresentação
             loc = pagina.get_by_text(txt, exact=True)
             if loc.count():
