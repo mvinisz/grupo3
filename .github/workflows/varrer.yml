@@ -1,9 +1,11 @@
 name: Varrer grupos de 3
 
+# Cada execução fica ~55 min varrendo os sites a cada 4 min e publicando.
+# O agendamento abaixo só serve para iniciar a próxima execução.
 on:
   schedule:
-    - cron: "*/10 * * * *"     # a cada 10 min (o GitHub pode atrasar um pouco)
-  workflow_dispatch:            # botão "Run workflow" para rodar na hora
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -15,7 +17,7 @@ concurrency:
 jobs:
   varrer:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
 
@@ -30,17 +32,22 @@ jobs:
           pip install -r requirements.txt
           python -m playwright install --with-deps chromium
 
-      - name: Varrer sites
+      - name: Varrer e publicar (a cada 4 min por ~55 min)
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python grupo3_monitor.py --nuvem
-
-      - name: Publicar página
         run: |
           git config user.name "grupo3-bot"
           git config user.email "grupo3-bot@users.noreply.github.com"
-          git add docs estado.json
-          git commit -m "Atualiza grupos $(TZ=America/Sao_Paulo date '+%d/%m %H:%M')" || exit 0
-          git pull --rebase -X ours || true
-          git push
+          fim=$((SECONDS + 55*60))
+          while [ $SECONDS -lt $fim ]; do
+            inicio=$SECONDS
+            python grupo3_monitor.py --nuvem || echo "varredura falhou, tentando de novo"
+            git add docs estado.json
+            if git commit -q -m "Atualiza grupos $(TZ=America/Sao_Paulo date '+%d/%m %H:%M')"; then
+              git pull -q --rebase -X theirs origin main || { git rebase --abort; git reset -q --hard origin/main; }
+              git push -q || echo "push falhou"
+            fi
+            espera=$((240 - (SECONDS - inicio)))
+            [ $espera -gt 0 ] && sleep $espera
+          done

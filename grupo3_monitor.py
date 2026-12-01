@@ -343,7 +343,7 @@ def gerar_painel(itens_atuais, estado, erros):
 <header><h1><b>{len(itens)}</b> grupos com falta de 1 pessoa</h1>
 <small>Última varredura: {agora_br():%d/%m %H:%M} <span id="ha" data-ts="{int(agora)}"></span> •
 {'atualiza sozinho a cada ~10-15 min' if NUVEM else f'próxima em ~{INTERVALO_MINUTOS} min'} •
-confira a vaga no AliExpress antes de pagar</small></header>
+vaga única fecha rápido: se o link abrir "criar grupo", alguém já completou</small></header>
 {erros_html}
 <div class="grade">{''.join(cards) or vazio}</div>
 <script>
