@@ -421,74 +421,64 @@ def avisar_telegram(novos):
             log(f"Telegram falhou: {e}")
 
 
+ICONE_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="110" fill="#141414"/>
+<circle cx="176" cy="200" r="58" fill="#ff6a00"/><circle cx="336" cy="200" r="58" fill="#ff6a00"/>
+<circle cx="256" cy="330" r="58" fill="none" stroke="#2ecc71" stroke-width="22" stroke-dasharray="26 18"/>
+<text x="256" y="350" font-family="Arial,sans-serif" font-size="70" font-weight="700" fill="#2ecc71" text-anchor="middle">+1</text>
+</svg>"""
+
+MANIFEST = {
+    "name": "Grupo de 3 — Falta 1",
+    "short_name": "Grupo de 3",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#0f0f10",
+    "theme_color": "#141414",
+    "icons": [{"src": "icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}],
+}
+
+# Service worker: sempre busca a versão nova; usa a cópia guardada só sem internet
+SW_JS = """const C='g3-v1';
+self.addEventListener('install',e=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{
+  const u=new URL(e.request.url);
+  if(e.request.method!=='GET'||u.origin!==location.origin) return;
+  e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(C).then(x=>x.put(e.request.url.split('?')[0],c));return r;})
+    .catch(()=>caches.match(e.request.url.split('?')[0])));
+});"""
+
+ARQUIVOS_APP = ("dados.json", "manifest.json", "sw.js", "icone.svg")
+
+
 def gerar_painel(itens_atuais, estado, erros):
     agora = time.time()
-    itens = sorted(itens_atuais, key=lambda i: -estado.get(chave(i), {}).get("primeiro", agora))
+    itens = []
+    for it in sorted(itens_atuais, key=lambda i: -estado.get(chave(i), {}).get("primeiro", agora)):
+        itens.append({
+            "titulo": it.get("titulo", ""), "preco": it.get("preco", ""),
+            "preco_original": it.get("preco_original", ""), "status": it.get("status", ""),
+            "link": it.get("link", ""), "imagem": it.get("imagem", ""), "site": it.get("site", ""),
+            "primeiro": int(estado.get(chave(it), {}).get("primeiro", agora)),
+        })
+    dados = {"atualizado": int(agora), "itens": itens, "erros": [list(e) for e in erros]}
+    texto = json.dumps(dados, ensure_ascii=False)
 
-    def idade(ts):
-        m = int((agora - ts) / 60)
-        return "agora" if m < 1 else (f"há {m} min" if m < 60 else f"há {m // 60}h{m % 60:02d}")
+    pasta = PAINEL.parent
+    (pasta / "dados.json").write_text(texto, encoding="utf-8")
+    (pasta / "manifest.json").write_text(json.dumps(MANIFEST, ensure_ascii=False, indent=1), encoding="utf-8")
+    (pasta / "sw.js").write_text(SW_JS, encoding="utf-8")
+    (pasta / "icone.svg").write_text(ICONE_SVG, encoding="utf-8")
 
-    cards = []
-    for it in itens:
-        e = estado.get(chave(it), {})
-        janela_novo = 20 * 60 if NUVEM else INTERVALO_MINUTOS * 60 + 30
-        novo = agora - e.get("primeiro", agora) < janela_novo
-        img = (f'<img src="{html.escape(it["imagem"])}" loading="lazy" alt="">'
-               if it.get("imagem") else '<div class="semimg">🛒</div>')
-        orig = f'<s>{html.escape(it["preco_original"])}</s>' if it.get("preco_original") else ""
-        cards.append(f"""
-<a class="card{' novo' if novo else ''}" href="{html.escape(it['link'] or '#')}" target="_blank" rel="noopener">
-  {img}
-  <div class="info">
-    <div class="topo"><span class="site">{html.escape(it['site'])}</span>
-      <span class="idade" data-ts="{int(e.get('primeiro', agora))}" data-novo="{1 if novo else 0}">{'NOVO • ' if novo else ''}{idade(e.get('primeiro', agora))}</span></div>
-    <div class="titulo">{html.escape(it['titulo'])}</div>
-    <div class="preco">{html.escape(it['preco'])} {orig}</div>
-    <div class="status">⏳ {html.escape(it['status'])}</div>
-  </div>
-</a>""")
-
-    erros_html = "".join(f'<div class="erro">⚠️ {html.escape(n)}: {html.escape(m)}</div>' for n, m in erros)
-    vazio = '<p class="vazio">Nenhum grupo com 1 vaga agora. A página atualiza sozinha.</p>'
-    PAINEL.write_text(f"""<!doctype html><html lang="pt-br"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="60">
-<title>({len(itens)}) Falta 1 — Grupos de 3</title>
-<style>
- body{{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#111;color:#eee}}
- header{{padding:16px 20px;background:#1b1b1b;border-bottom:3px solid #ff6a00;position:sticky;top:0}}
- h1{{margin:0;font-size:20px}} h1 b{{color:#ff6a00}} small{{color:#999}}
- .grade{{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;padding:16px}}
- .card{{display:flex;gap:10px;background:#1c1c1c;border:1px solid #2a2a2a;border-radius:10px;
-       padding:10px;color:inherit;text-decoration:none}}
- .card:hover{{border-color:#ff6a00}} .card.novo{{border-color:#2ecc71;box-shadow:0 0 0 1px #2ecc71}}
- .card img,.semimg{{width:86px;height:86px;object-fit:cover;border-radius:8px;background:#fff;flex:none;
-       display:flex;align-items:center;justify-content:center;font-size:30px}}
- .info{{min-width:0;flex:1}} .topo{{display:flex;justify-content:space-between;font-size:11px;color:#999}}
- .site{{color:#ff6a00;font-weight:600}} .titulo{{font-size:14px;margin:4px 0;display:-webkit-box;
-       -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
- .preco{{font-weight:700;font-size:16px}} .preco s{{color:#777;font-weight:400;font-size:12px}}
- .status{{font-size:12px;color:#2ecc71;margin-top:2px}}
- .erro{{margin:8px 16px;color:#f39c12;font-size:13px}} .vazio{{padding:30px;color:#999}}
-</style></head><body>
-<header><h1><b>{len(itens)}</b> grupos com falta de 1 pessoa</h1>
-<small>Última varredura: {agora_br():%d/%m %H:%M} <span id="ha" data-ts="{int(agora)}"></span> •
-{'atualiza sozinho a cada ~10-15 min' if NUVEM else f'próxima em ~{INTERVALO_MINUTOS} min'} •
-vaga única fecha rápido: se o link abrir "criar grupo", alguém já completou</small></header>
-{erros_html}
-<div class="grade">{''.join(cards) or vazio}</div>
-<script>
-function tempo(ts){{const m=Math.floor((Date.now()/1000-ts)/60);
-  return m<1?'agora':(m<60?'há '+m+' min':'há '+Math.floor(m/60)+'h'+String(m%60).padStart(2,'0'));}}
-function atualiza(){{
-  const ha=document.getElementById('ha'); if(ha) ha.textContent='('+tempo(+ha.dataset.ts)+')';
-  document.querySelectorAll('.idade').forEach(e=>{{
-    e.textContent=(e.dataset.novo==='1'?'NOVO • ':'')+'listado '+tempo(+e.dataset.ts);}});
-}}
-atualiza(); setInterval(atualiza,30000);
-</script>
-</body></html>""", encoding="utf-8")
+    try:
+        modelo = (PASTA / "app.html").read_text(encoding="utf-8")
+    except FileNotFoundError:
+        log("Falta o arquivo app.html na pasta do programa.")
+        modelo = "<meta charset=utf-8><p>Falta o arquivo app.html.</p><script>const DADOS_INICIAIS=/*__DADOS__*/null;</script>"
+    # embute os dados na página (abre mesmo sem internet / direto do arquivo)
+    PAINEL.write_text(modelo.replace("/*__DADOS__*/null", texto.replace("</", "<\\/")), encoding="utf-8")
 
 
 def ciclo(contexto, estado):
@@ -534,7 +524,22 @@ def ciclo(contexto, estado):
 class _Painel(BaseHTTPRequestHandler):
     # Serve SÓ o painel (nunca a pasta, que tem os cookies do navegador)
     def do_GET(self):
-        if self.path.split("?")[0] not in ("/", "/painel.html"):
+        caminho = self.path.split("?")[0].lstrip("/")
+        tipos = {"dados.json": "application/json", "manifest.json": "application/manifest+json",
+                 "sw.js": "text/javascript", "icone.svg": "image/svg+xml"}
+        if caminho in tipos:
+            try:
+                corpo = (PAINEL.parent / caminho).read_bytes()
+            except FileNotFoundError:
+                self.send_error(404)
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", tipos[caminho] + "; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(corpo)
+            return
+        if caminho not in ("", "painel.html", "index.html"):
             self.send_error(404)
             return
         try:
@@ -568,11 +573,12 @@ def iniciar_servidor():
         srv = ThreadingHTTPServer(("0.0.0.0", PORTA), _Painel)
     except OSError as e:
         log(f"Painel no celular indisponível (porta {PORTA}): {e}")
-        return
+        return False
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     log("=" * 56)
     log(f"NO CELULAR (mesmo Wi-Fi), abra:  http://{ip_local()}:{PORTA}")
     log("=" * 56)
+    return True
 
 
 def main():
@@ -616,8 +622,9 @@ def main():
             print("Login salvo. Agora rode normalmente.")
             return
 
+        servidor_ok = False
         if PAINEL_NO_CELULAR and not args.uma_vez:
-            iniciar_servidor()
+            servidor_ok = iniciar_servidor()
 
         estado = carregar_estado()
         primeira = True
@@ -625,7 +632,8 @@ def main():
             log("Varrendo sites...")
             ciclo(contexto, estado)
             if primeira and not NUVEM:
-                webbrowser.open(PAINEL.as_uri())
+                # pelo servidor local o botão Atualizar funciona; direto do arquivo, não
+                webbrowser.open(f"http://127.0.0.1:{PORTA}/" if servidor_ok else PAINEL.as_uri())
                 primeira = False
             if args.uma_vez:
                 break
