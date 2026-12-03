@@ -1,888 +1,205 @@
-<!doctype html><html lang="pt-br"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="60">
-<title>(85) Falta 1 — Grupos de 3</title>
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141414">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Grupo de 3">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone.svg">
+<title>Grupo de 3 · Falta 1</title>
 <style>
- body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#111;color:#eee}
- header{padding:16px 20px;background:#1b1b1b;border-bottom:3px solid #ff6a00;position:sticky;top:0}
- h1{margin:0;font-size:20px} h1 b{color:#ff6a00} small{color:#999}
- .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;padding:16px}
- .card{display:flex;gap:10px;background:#1c1c1c;border:1px solid #2a2a2a;border-radius:10px;
-       padding:10px;color:inherit;text-decoration:none}
- .card:hover{border-color:#ff6a00} .card.novo{border-color:#2ecc71;box-shadow:0 0 0 1px #2ecc71}
- .card img,.semimg{width:86px;height:86px;object-fit:cover;border-radius:8px;background:#fff;flex:none;
-       display:flex;align-items:center;justify-content:center;font-size:30px}
- .info{min-width:0;flex:1} .topo{display:flex;justify-content:space-between;font-size:11px;color:#999}
- .site{color:#ff6a00;font-weight:600} .titulo{font-size:14px;margin:4px 0;display:-webkit-box;
-       -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
- .preco{font-weight:700;font-size:16px} .preco s{color:#777;font-weight:400;font-size:12px}
- .status{font-size:12px;color:#2ecc71;margin-top:2px}
- .erro{margin:8px 16px;color:#f39c12;font-size:13px} .vazio{padding:30px;color:#999}
-</style></head><body>
-<header><h1><b>85</b> grupos com falta de 1 pessoa</h1>
-<small>Última varredura: 03/12 12:20 <span id="ha" data-ts="1796311203"></span> •
-atualiza sozinho a cada ~10-15 min •
-vaga única fecha rápido: se o link abrir "criar grupo", alguém já completou</small></header>
+  :root{
+    --bg:#0f0f10; --card:#1a1a1c; --linha:#2a2a2e; --txt:#f2f2f2; --sub:#9a9aa2;
+    --lar:#ff6a00; --verde:#2ecc71; --amar:#f5b400; --verm:#ff4d4f;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--txt);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{position:sticky;top:0;z-index:5;background:rgba(20,20,20,.96);backdrop-filter:blur(8px);
+    padding:calc(10px + env(safe-area-inset-top)) 14px 10px;border-bottom:1px solid var(--linha)}
+  .topo{display:flex;align-items:center;gap:10px}
+  .marca{font-weight:800;font-size:18px;letter-spacing:-.2px;flex:1}
+  .marca b{color:var(--lar)}
+  #btnAtualizar{display:flex;align-items:center;gap:6px;border:0;border-radius:999px;
+    background:var(--lar);color:#111;font-weight:700;font-size:15px;padding:10px 16px;cursor:pointer}
+  #btnAtualizar:active{transform:scale(.97)}
+  #btnAtualizar svg{width:18px;height:18px}
+  #btnAtualizar.girando svg{animation:gira .8s linear infinite}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  .status{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:var(--sub)}
+  .ponto{width:9px;height:9px;border-radius:50%;background:var(--verde);flex:none}
+  .ponto.amar{background:var(--amar)} .ponto.verm{background:var(--verm)}
+  #hora{color:var(--txt);font-weight:600}
+  .ferr{display:flex;gap:8px;margin-top:10px}
+  #busca{flex:1;min-width:0;background:var(--card);border:1px solid var(--linha);border-radius:10px;
+    color:var(--txt);padding:9px 12px;font-size:15px}
+  #ordem{background:var(--card);border:1px solid var(--linha);border-radius:10px;color:var(--txt);
+    padding:9px 8px;font-size:14px}
+  .chips{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px;scrollbar-width:none}
+  .chip{flex:none;border:1px solid var(--linha);background:var(--card);color:var(--sub);border-radius:999px;
+    padding:6px 12px;font-size:13px;cursor:pointer}
+  .chip.on{background:#2a1a0d;border-color:var(--lar);color:var(--lar)}
+  main{padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
+  .resumo{font-size:13px;color:var(--sub);margin:0 2px 10px}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+  .card{display:flex;gap:10px;background:var(--card);border:1px solid var(--linha);border-radius:12px;
+    padding:10px;color:inherit;text-decoration:none;position:relative}
+  .card:active{border-color:var(--lar)}
+  .card.novo{border-color:var(--verde)}
+  .card img,.semimg{width:92px;height:92px;border-radius:9px;object-fit:cover;background:#fff;flex:none}
+  .semimg{display:flex;align-items:center;justify-content:center;font-size:30px;background:#222}
+  .info{min-width:0;flex:1;display:flex;flex-direction:column}
+  .linha1{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:var(--sub)}
+  .site{color:var(--lar);font-weight:700}
+  .tag{background:var(--verde);color:#062;font-weight:800;border-radius:4px;padding:0 5px;margin-right:4px}
+  .titulo{font-size:14px;line-height:1.3;margin:4px 0;display:-webkit-box;-webkit-line-clamp:2;
+    -webkit-box-orient:vertical;overflow:hidden}
+  .preco{font-weight:800;font-size:17px;margin-top:auto}
+  .preco s{color:#777;font-weight:400;font-size:12px;margin-left:4px}
+  .st{font-size:12px;color:var(--verde);margin-top:2px}
+  .vazio,.aviso{color:var(--sub);text-align:center;padding:30px 10px}
+  .aviso{padding:10px;font-size:12px;color:var(--amar)}
+  #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(120px);
+    background:#222;border:1px solid var(--linha);color:var(--txt);padding:10px 16px;border-radius:999px;
+    font-size:14px;transition:transform .25s;z-index:10;white-space:nowrap}
+  #toast.on{transform:translateX(-50%) translateY(0)}
+  .dica{font-size:12px;color:var(--sub);text-align:center;margin-top:18px;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+  <div class="topo">
+    <div class="marca"><b id="qtd">–</b> com 1 vaga</div>
+    <button id="btnAtualizar" aria-label="Atualizar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+      Atualizar
+    </button>
+  </div>
+  <div class="status"><span class="ponto" id="ponto"></span>
+    <span>Produtos atualizados às <span id="hora">–</span> <span id="ha"></span></span></div>
+  <div class="ferr">
+    <input id="busca" type="search" placeholder="Buscar produto…" autocomplete="off">
+    <select id="ordem" aria-label="Ordenar">
+      <option value="novos">Mais novos</option>
+      <option value="barato">Menor preço</option>
+      <option value="desconto">Maior desconto</option>
+    </select>
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
 
-<div class="grade">
-<a class="card novo" href="https://nerdofertas.com/compraemgrupo/api/go/32670505021?from=0" target="_blank" rel="noopener">
-  <div class="semimg">🛒</div>
-  <div class="info">
-    <div class="topo"><span class="site">Nerd Ofertas</span>
-      <span class="idade" data-ts="1796311203" data-novo="1">NOVO • agora</span></div>
-    <div class="titulo">Dc5v 2a 3a 4a 5a 8a 10a 12a 20a 30a 40a 60a interruptor led transformadores de fonte de alimentação adaptador ws2812b ws2801 sk6812 sk9822 tira led</div>
-    <div class="preco">R$ 6,30 <s>R$ 21,88</s></div>
-    <div class="status">⏳ Falta 1 pessoa</div>
-  </div>
-</a>
-<a class="card novo" href="https://s.click.aliexpress.com/e/_c4KZ7Ovb" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/S46476848a28b495095e3bc9071028921g.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796311203" data-novo="1">NOVO • agora</span></div>
-    <div class="titulo">Women&#x27;s Shockproof Breathable Push Up Bra Sports Bra Short Women&#x27;s Lingerie Polyester Breathable</div>
-    <div class="preco">R$ 6,30 <s>R$ 49,52</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card novo" href="https://nerdofertas.com/compraemgrupo/api/go/1005008526315955?from=0" target="_blank" rel="noopener">
-  <div class="semimg">🛒</div>
-  <div class="info">
-    <div class="topo"><span class="site">Nerd Ofertas</span>
-      <span class="idade" data-ts="1796310977" data-novo="1">NOVO • há 3 min</span></div>
-    <div class="titulo">Caneta Depiladora Aparadora Para Sobrancelhas,Nariz, Buço. Portatil Elétrica Recarregável USB</div>
-    <div class="preco">R$ 6,30 <s>R$ 69,99</s></div>
-    <div class="status">⏳ Falta 1 pessoa</div>
-  </div>
-</a>
-<a class="card novo" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFck53U09zWTAya0VWSFNHWDNZN0wxQzNCQ0k2QnNGcDJaeG9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFck53U09zWTAya0VWSFNHWDNZN0wxQzNCQ0k2QnNGcDJaeG9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzenl3Nm0%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22254500440%26shareId%3D82098119157480207&amp;clickref=po_aCsrycyCFnQ1" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A83c394c118bd4da58b585a20c2c7b63cR.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796310977" data-novo="1">NOVO • há 3 min</span></div>
-    <div class="titulo">Pisca Pisca Fita LED RGB 10M Com Controle Por Voz e App Bluetooth USB Decoração de natal - Neverdie Store</div>
-    <div class="preco">R$ 12,33 <s>R$ 88,88</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card novo" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DMVdFNGFCU0NjaE8rd3RhVkpzUFJzZTBzL1pQbXdmRXVyZVhISGFVQXY1cFN2QU8yR2FsRWVBPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DMVdFNGFCU0NjaE8rd3RhVkpzUFJzZTBzL1pQbXdmRXVyZVhISGFVQXY1cFN2QU8yR2FsRWVBPT0%26shareGroupCode%3DSGC_QlIzenIxcGQ%26srcSns%3Dsns_Telegram%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22243504047%26shareId%3D22243504047%26platform%3DAE%26tt%3DMG&amp;clickref=po_75LTA6F4h5Pl" target="_blank" rel="noopener">
-  <img src="https://api.emrede.social/alide3/uploads/8a04027be6e09cb7617f3ff958210cd1.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796310977" data-novo="1">NOVO • há 3 min</span></div>
-    <div class="titulo">Toalhas Banho Grande 0,70 X 1,40m - Pintar e Bordar Maquina Padrao aleatorio - Neverdie Store</div>
-    <div class="preco">R$ 6,30 <s>R$ 88,88</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card novo" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFck9idEFRSy90dUFWeFlEM1crTEEzREFBS09jN0x3QjBxeGZhdWJSUUkwUVJnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFck9idEFRSy90dUFWeFlEM1crTEEzREFBS09jN0x3QjBxeGZhdWJSUUkwUVJnPT0%26shareGroupCode%3DSGC_QlIzemhuN3g%26srcSns%3Dsns_Telegram%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22254502005%26shareId%3D22254502005%26platform%3DAE%26tt%3DMG&amp;clickref=po_g1d0T1TPa9UT" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A4a00f2c194ff4d048115c246f5d1f410j.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796310977" data-novo="1">NOVO • há 3 min</span></div>
-    <div class="titulo">Kit Cortador De Unha Manicure Portatil Estojo Pinca Tesoura C/Organizador de couro de luxo</div>
-    <div class="preco">R$ 5,99 <s>R$ 29,99</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card novo" href="https://s.click.aliexpress.com/e/_c4PshSMD" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/Aa14ba1bc2a7c4cf7bb74d4d274bdd129Z.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796310977" data-novo="1">NOVO • há 3 min</span></div>
-    <div class="titulo">Toalhas Banho Grande 0,70 X 1,40m - Pintar e Bordar Maquina Padrao aleatorio - Neverdie Store</div>
-    <div class="preco">R$ 6,30 <s>R$ 88,88</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card novo" href="https://s.click.aliexpress.com/e/_c4BA9iS5" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A9df2159ab306440ab0efb4ce77cff6b78.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796310977" data-novo="1">NOVO • há 3 min</span></div>
-    <div class="titulo">Máquina de Cortar Cabelo Elétrica Dragão - Loja Toemcasa</div>
-    <div class="preco">R$ 6,30 <s>R$ 88,88</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card novo" href="https://s.click.aliexpress.com/e/_c40nv4iN" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A39856fec10554194b2d6adb52f6c2180z.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796310977" data-novo="1">NOVO • há 3 min</span></div>
-    <div class="titulo">Suporte Magnético para Celular com Ventosa a Vácuo, Ajuste Universal Rotativo, Suporte Multifuncional para Carro</div>
-    <div class="preco">R$ 6,74 <s>R$ 63,48</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card novo" href="https://s.click.aliexpress.com/e/_c43AwKSN" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sd71e15be95a1470893da00b7e65bab3eS.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796310977" data-novo="1">NOVO • há 3 min</span></div>
-    <div class="titulo">Dc5v 2a 3a 4a 5a 8a 10a 12a 20a 30a 40a 60a interruptor led transformadores de fonte de alimentação adaptador ws2812b ws2801 sk6812 sk9822 tira led</div>
-    <div class="preco">R$ 6,30 <s>R$ 21,88</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card novo" href="https://s.click.aliexpress.com/e/_c3PsXXqt" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A57de03c43cb949b88e7546c3987fdaedI.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796310977" data-novo="1">NOVO • há 3 min</span></div>
-    <div class="titulo">Banquinhos Banquetas Banco Dobrável Camping Pesca - Neverdie Store</div>
-    <div class="preco">R$ 6,66 <s>R$ 55,55</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card novo" href="https://s.click.aliexpress.com/e/_c4orGqLP" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/S76534ef70b474b5c9509d9da9d263bcfr.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796310722" data-novo="1">NOVO • há 8 min</span></div>
-    <div class="titulo">KIT 24 Caneta Gel Colorgel Perfumadas Com Glitter  - Neverdie Store</div>
-    <div class="preco">R$ 6,30 <s>R$ 27,22</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card novo" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFck5VbUlvMmtyeFRYM0c1SDBTb01hcVdEZ1NGUWhlL1g2VUVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFck5VbUlvMmtyeFRYM0c1SDBTb01hcVdEZ1NGUWhlL1g2VUVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzenk4bQ%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22247876328%26shareId%3D22247876328%26platform%3DAE%26tt%3DMG&amp;clickref=po_h6LJAucmFmf7" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A590c343c099342bd915059e34bb281a52.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796310487" data-novo="1">NOVO • há 11 min</span></div>
-    <div class="titulo">Kit de Ferramentas Magnéticas de Precisão com 24 Peças para Pequenos Reparos em Celulares, PCs, Notebooks e Óculos - Loja Toemcasa</div>
-    <div class="preco">R$ 4,99 <s>R$ 66,66</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card novo" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFck15b1RnWjEwSlIrUXdyQ2paakdodk5CM2c3ell5ZEJuMEZWR0phL0VQb1dnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFck15b1RnWjEwSlIrUXdyQ2paakdodk5CM2c3ell5ZEJuMEZWR0phL0VQb1dnPT0%26shareGroupCode%3DSGC_QlIzejFvcnk%26srcSns%3Dcom.whatsapp.w4b%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22247850766%26shareId%3D82098117682708156&amp;clickref=po_yOKWYmjJhxP5" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A4e5a46c0b5a04f07b437ef3be14ade68w.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796310487" data-novo="1">NOVO • há 11 min</span></div>
-    <div class="titulo">Garrafa De Café Premium Isolamento Térmica 500 mL com Xícara Copo</div>
-    <div class="preco">R$ 13,40 <s>R$ 109,99</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card novo" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFck5PRUt5dDVLbE5PalRSZ0VEQ3I0Vzl2OFBGWkVGb004QlN2QU8yR2FsRWVBPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFck5PRUt5dDVLbE5PalRSZ0VEQ3I0Vzl2OFBGWkVGb004QlN2QU8yR2FsRWVBPT0%26shareGroupCode%3DSGC_QlIzemR6Yg%26srcSns%3Dsns_Telegram%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22257519011%26shareId%3D22257519011%26platform%3DAE%26nocache%3D17963044039919788&amp;clickref=po_dPHFFMeN0kuj" target="_blank" rel="noopener">
-  <img src="https://api.emrede.social/alide3/uploads/21c858ccff9b94028b3728fdb4148461.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796310487" data-novo="1">NOVO • há 11 min</span></div>
-    <div class="titulo">12 Pares meias, Meias poliéster, Meias masculinas, Meias, Meias respiráveis verão, Meias finas, Meias masculinas cano médio</div>
-    <div class="preco">R$ 11,11 <s>R$ 55,56</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card novo" href="https://s.click.aliexpress.com/e/_c3py31Zr" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/Ae39f1bb13df4470090f8653b819bb3caT.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796310487" data-novo="1">NOVO • há 11 min</span></div>
-    <div class="titulo">Lixa Lixadeira Elétrica De Pé ELÉTRICO Recarregável Gira 360° Conveniente</div>
-    <div class="preco">R$ 6,30 <s>R$ 88,88</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card novo" href="https://s.click.aliexpress.com/e/_c3lYFsNT" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/Ac6b8d50bc279470e9b5ae0d36a87e4d00.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796310487" data-novo="1">NOVO • há 11 min</span></div>
-    <div class="titulo">X15 TWS Fones De Ouvido Bluetooth 5.0 Sem Fio Estéreo Surround Atraso Para Jogos Ruído Cancelando Com Microfone - Neverdie Store</div>
-    <div class="preco">R$ 6,30 <s>R$ 122,22</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card novo" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFclB4OU5zUVRpd3JIcTlGbXJLcGxLK1dCRVgyZ1BnUVJGTm9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFclB4OU5zUVRpd3JIcTlGbXJLcGxLK1dCRVgyZ1BnUVJGTm9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzend4eTA%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22243497693%26shareId%3D82098113932373310" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A04baff486be44b8d8665223461b40e25y.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796310009" data-novo="1">NOVO • há 19 min</span></div>
-    <div class="titulo">Acendedor Fogão Churrasqueira Isqueiro Eletrônico Recarregável USB - Neverdie Store</div>
-    <div class="preco">R$ 6,30 <s>R$ 133,33</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card novo" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFck14NGVJWnFobDhxckNaeGg4STF2VndIK2ZzTjFJaWw0Vm9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFck14NGVJWnFobDhxckNaeGg4STF2VndIK2ZzTjFJaWw0Vm9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzejd2NGM%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22254489240%26shareId%3D22254489240%26platform%3DAE&amp;clickref=po_8RzItrw95RSb" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/Ae3d68ef8e3b94e5a80c55c1681c03563w.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796310009" data-novo="1">NOVO • há 19 min</span></div>
-    <div class="titulo">Boia Infantil Colete 3 Tamanhos Inflável Brinquedo Piscina Praia Lago - Neverdie Store</div>
-    <div class="preco">R$ 4,99 <s>R$ 55,55</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card novo" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFck43T2gyT05SM2g5TnN6ODhMSDRQOS9GTkluUHFqY1psNWZhdWJSUUkwUVJnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFck43T2gyT05SM2g5TnN6ODhMSDRQOS9GTkluUHFqY1psNWZhdWJSUUkwUVJnPT0%26shareGroupCode%3DSGC_QlIzemdvNGs%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22243495270%26shareId%3D82098117063468931&amp;clickref=po_dlzmdbDiTXf2" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/Ae39f1bb13df4470090f8653b819bb3caT.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796310009" data-novo="1">NOVO • há 19 min</span></div>
-    <div class="titulo">Lixa Lixadeira Elétrica De Pé ELÉTRICO Recarregável Gira 360° Conveniente</div>
-    <div class="preco">R$ 4,99 <s>R$ 88,88</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card novo" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DRWI1VG45eDVLM0wzblFLVGp1OGI5NExPSFF6aVJxcUN1R01kNU5wWEhiTm9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DRWI1VG45eDVLM0wzblFLVGp1OGI5NExPSFF6aVJxcUN1R01kNU5wWEhiTm9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzejd3bw%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22257452778%26shareId%3D22257452778%26platform%3DAE%26tt%3DMG&amp;clickref=po_zkUy6SFHcfEp" target="_blank" rel="noopener">
-  <img src="https://api.emrede.social/alide3/uploads/54ce11bc6ad1313eb72972d17b0be1b1.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796310009" data-novo="1">NOVO • há 19 min</span></div>
-    <div class="titulo">Elástico Cadeira de Jantar Capa, Slipcovers geométricos, estiramento Seat Case, Casamento, Hotel, Banquete, Sala de estar, 1Pc</div>
-    <div class="preco">R$ 6,30 <s>R$ 19,45</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card novo" href="https://s.click.aliexpress.com/e/_c3iGKgzx" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A64edb10d408a422aa14a6fc274456b07P.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796310009" data-novo="1">NOVO • há 19 min</span></div>
-    <div class="titulo">Caneta Depiladora Aparadora Para Sobrancelhas,Nariz, Buço. Portatil Elétrica Recarregável USB</div>
-    <div class="preco">R$ 6,30 <s>R$ 69,99</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFck0wY3UvT2hOK3RhOE4xQ0dXSURvYWNmbE9JUFhvL2ovdG9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFck0wY3UvT2hOK3RhOE4xQ0dXSURvYWNmbE9JUFhvL2ovdG9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzendzaTk%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22257555833%26shareId%3D22257555833%26platform%3DAE%26tt%3DMG&amp;clickref=po_yzO0vfHkes5n" target="_blank" rel="noopener">
-  <img src="https://api.emrede.social/alide3/uploads/bb94a2032c2bf5e9c33732bd3794c999.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796309772" data-novo="0">há 23 min</span></div>
-    <div class="titulo">Women&#x27;s Shockproof Breathable Push Up Bra Sports Bra Short Women&#x27;s Lingerie Polyester Breathable</div>
-    <div class="preco">R$ 6,30 <s>R$ 49,52</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFck1UUlExdkYxSjRVZHN6ODhMSDRQOS9GTkluUHFqY1psNWZhdWJSUUkwUVJnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFck1UUlExdkYxSjRVZHN6ODhMSDRQOS9GTkluUHFqY1psNWZhdWJSUUkwUVJnPT0%26shareGroupCode%3DSGC_QlIzenY4a3I%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22257556730%26shareId%3D82098117063468931&amp;clickref=po_NRbfq2P8mcg4" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A914335b6fc894c94a6deb17bffdf0c2bz.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796309772" data-novo="0">há 23 min</span></div>
-    <div class="titulo">Capa Protetora Universal, 5 Capa, De Mergulho, Transparente</div>
-    <div class="preco">R$ 6,30 <s>R$ 44,00</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://s.click.aliexpress.com/e/_c3AsHvit" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A04baff486be44b8d8665223461b40e25y.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796309772" data-novo="0">há 23 min</span></div>
-    <div class="titulo">Acendedor Fogão Churrasqueira Isqueiro Eletrônico Recarregável USB - Neverdie Store</div>
-    <div class="preco">R$ 6,30 <s>R$ 133,33</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card" href="https://s.click.aliexpress.com/e/_c4KRvb5X" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sdebcdf43dd0240f7b983f516c3b691c0Y.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796309772" data-novo="0">há 23 min</span></div>
-    <div class="titulo">Kit 3 Pulseiras Femininas Douradas Coração Strass Ajustáveis 6cm</div>
-    <div class="preco">R$ 6,30 <s>R$ 30,99</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DRWI1VG45eDVLM0pyRXBtanNWT1VidVhReVVZeDhXZjRPeUI0U0l4YStKeG9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DRWI1VG45eDVLM0pyRXBtanNWT1VidVhReVVZeDhXZjRPeUI0U0l4YStKeG9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzejQ0YW0%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22254403731%26shareId%3D22254403731%26platform%3DAE%26tt%3DMG&amp;clickref=po_Fsaq7MiJjxxI" target="_blank" rel="noopener">
-  <img src="https://api.emrede.social/alide3/uploads/2fb301c07a324f3fd16fd23109d0aba6.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796309568" data-novo="0">há 27 min</span></div>
-    <div class="titulo">Brinquedo Interativo para Gatos Bola que Rola Sozinha com Cauda Falsa Recarregável e Segura</div>
-    <div class="preco">R$ 6,30 <s>R$ 29,99</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DZGkwTFVqQ29XUEl1NnJsTHJoem4wdTVEbjhUdlV0VjVhMWY5QjN2U0lYbG9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DZGkwTFVqQ29XUEl1NnJsTHJoem4wdTVEbjhUdlV0VjVhMWY5QjN2U0lYbG9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzejRzM2I%26srcSns%3Dsns_Telegram%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22243233797%26shareId%3D22243233797%26platform%3DAE%26tt%3DMG&amp;clickref=po_paZvsHoRGdpQ" target="_blank" rel="noopener">
-  <img src="https://api.emrede.social/alide3/uploads/e76422d693a06df8eb0ab33314b121f5.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796309568" data-novo="0">há 27 min</span></div>
-    <div class="titulo">Mini Selador de Embalagens – Seladora a Vácuo Portátil Recarregável USB com Cortador</div>
-    <div class="preco">R$ 9,33 <s>R$ 83,74</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DZGkwTFVqQ29XUExwQ0E0YW9FS2REYlBOb0RXdG9GcEZ5cVl2YkNGNkJBMEZWR0phL0VQb1dnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DZGkwTFVqQ29XUExwQ0E0YW9FS2REYlBOb0RXdG9GcEZ5cVl2YkNGNkJBMEZWR0phL0VQb1dnPT0%26shareGroupCode%3DSGC_QlIzem8yNGQ%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22254244431%26shareId%3D82098113603775506" target="_blank" rel="noopener">
-  <img src="https://api.emrede.social/alide3/uploads/a1bbbebb201493ebd8a7dcc558d7bf40.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796309568" data-novo="0">há 27 min</span></div>
-    <div class="titulo">Luminária Cordão Fio De Luz De Led Estrelas Decoração - Neverdie Store</div>
-    <div class="preco">R$ 15,00 <s>R$ 66,66</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DNlFaYmNxbm0wNWozK3FlV0wzdk1GbWpkYUFjaGdNVmtWTGhOaTVRaHk5OEVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DNlFaYmNxbm0wNWozK3FlV0wzdk1GbWpkYUFjaGdNVmtWTGhOaTVRaHk5OEVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzemxwdDA%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22247600224%26shareId%3D22247600224%26platform%3DAE%26tt%3DMG&amp;clickref=po_qGqyZuRmLhhp" target="_blank" rel="noopener">
-  <img src="https://api.emrede.social/alide3/uploads/0865a5485af509c8a2022e9db56fce4a.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796309568" data-novo="0">há 27 min</span></div>
-    <div class="titulo">Vamos enviar de acordo com a cor do produto na imagem, por favor compre conforme a cor do produto na imagem do SKU.</div>
-    <div class="preco">R$ 6,75 <s>R$ 46,69</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://s.click.aliexpress.com/e/_c3rr7zY5" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/S46476848a28b495095e3bc9071028921g.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796309568" data-novo="0">há 27 min</span></div>
-    <div class="titulo">Women&#x27;s Shockproof Breathable Push Up Bra Sports Bra Short Women&#x27;s Lingerie Polyester Breathable</div>
-    <div class="preco">R$ 6,30 <s>R$ 49,52</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card" href="https://s.click.aliexpress.com/e/_c4m0cHmv" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/Aa14ba1bc2a7c4cf7bb74d4d274bdd129Z.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796309568" data-novo="0">há 27 min</span></div>
-    <div class="titulo">Toalhas Banho Grande 0,70 X 1,40m - Pintar e Bordar Maquina Padrao aleatorio - Neverdie Store</div>
-    <div class="preco">R$ 6,30 <s>R$ 88,88</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card" href="https://s.click.aliexpress.com/e/_c4E7oeHb" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A4e5a46c0b5a04f07b437ef3be14ade68w.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796309568" data-novo="0">há 27 min</span></div>
-    <div class="titulo">Garrafa De Café Premium Isolamento Térmica 500 mL com Xícara Copo</div>
-    <div class="preco">R$ 11,00 <s>R$ 99,99</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card" href="https://s.click.aliexpress.com/e/_c2IjTNqH" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A75540e1e45a04b84ae4786548c5a3d53N.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796309568" data-novo="0">há 27 min</span></div>
-    <div class="titulo">Luminária/Luz/Luz de Emergência pra Parede c/ Placa Solar 100 Led Sensor de Presença Com 3 Funções-ENVIO IMEDIATO P/ TODO BRASIL</div>
-    <div class="preco">R$ 6,30 <s>R$ 88,88</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DRWI1VG45eDVLM0lUdzRBSXhkd2VnVndaM2t2Z01KMnp2TjRYMHd4Z3NRNEVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DRWI1VG45eDVLM0lUdzRBSXhkd2VnVndaM2t2Z01KMnp2TjRYMHd4Z3NRNEVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzem9vOA%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22247776261%26shareId%3D22247776261%26platform%3DAE%26tt%3DMG&amp;clickref=po_ncwFYvJGHA0d" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/S5aaff27eba1e41fa827b43c743844e53D.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796308514" data-novo="0">há 44 min</span></div>
-    <div class="titulo">1 Pair Right Grand Brincos de argola Huggie com dobradiça, estilo clássico e minimalista, em titânio ASTM F136 (calibre 18G) com banho de platina; leves, hipoal</div>
-    <div class="preco">R$ 4,99 <s>R$ 55,63</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFck9sLzBDRlhJbUNHRlpYOUt6UEFpYzhhcnQ2S0VMR0dMaGhTRWlDN0dhVGhRPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFck9sLzBDRlhJbUNHRlpYOUt6UEFpYzhhcnQ2S0VMR0dMaGhTRWlDN0dhVGhRPT0%26shareGroupCode%3DSGC_QlIzenN3bjU%26srcSns%3Dsns_More%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22247827418%26shareId%3D82098116970262360" target="_blank" rel="noopener">
-  <img src="https://api.emrede.social/alide3/uploads/d109ba443b70b7a0aeb5c97fedac6970.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796308274" data-novo="0">há 48 min</span></div>
-    <div class="titulo">Porta Talheres Gaveta Organizador Separador Cozinha Colher Garfo Faca Divisoria Pratico - Neverdie Store</div>
-    <div class="preco">R$ 7,00 <s>R$ 88,88</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DbXdwUEdEYnpJdnRLWXNtRTJvOHpVbU1KTlc0Zkc0TFZsdUN5cnZGN0xKVlN2QU8yR2FsRWVBPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DbXdwUEdEYnpJdnRLWXNtRTJvOHpVbU1KTlc0Zkc0TFZsdUN5cnZGN0xKVlN2QU8yR2FsRWVBPT0%26shareGroupCode%3DSGC_QlIzejRicA%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22257094270%26shareId%3D22257094270%26platform%3DAE%26tt%3DMG&amp;clickref=po_azP9DJfABjLk" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/Aa7475a372ead46e4a2934547cb1872d5o.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796308036" data-novo="0">há 52 min</span></div>
-    <div class="titulo">Pente Alisador Multi-funcional Elétrico Aquecimento - Neverdie Store</div>
-    <div class="preco">R$ 19,00 <s>R$ 133,33</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://s.click.aliexpress.com/e/_c4lhMIVT" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sd09676d56dd2401f859da764b25f2631h.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796308036" data-novo="0">há 52 min</span></div>
-    <div class="titulo">Joelheira Térmica Elétrica USB com Calor Infravermelho Ajustável para Alívio Diário das Dores</div>
-    <div class="preco">R$ 13,24 <s>R$ 44,99</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFck53ZHJaWHBRUlhoOUdlZGRndzh1MU1ROWFVTlAxemlrTmhTRWlDN0dhVGhRPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFck53ZHJaWHBRUlhoOUdlZGRndzh1MU1ROWFVTlAxemlrTmhTRWlDN0dhVGhRPT0%26shareGroupCode%3DSGC_QlIzemoxdmE%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22247812221%26shareId%3D22247812221%26platform%3DAE%26tt%3DMG&amp;clickref=po_OjDn6D4NO8Qs" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/Ab0bb0d4b6139422c8ef9c5aa561f21dbc.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796307317" data-novo="0">há 1h04</span></div>
-    <div class="titulo">Multimetro Digital Profissional Cabo Multi Teste Portátil</div>
-    <div class="preco">R$ 6,30 <s>R$ 68,88</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DRWI1VG45eDVLM0pmUW1IemVycUtjRkpqSGR0ay9KTDRmNzlveEl6dXdJNVN2QU8yR2FsRWVBPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DRWI1VG45eDVLM0pmUW1IemVycUtjRkpqSGR0ay9KTDRmNzlveEl6dXdJNVN2QU8yR2FsRWVBPT0%26shareGroupCode%3DSGC_QlIzenYza3U%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22243377631%26shareId%3D22243377631%26platform%3DAE%26tt%3DMG&amp;clickref=po_LTVEZpoye2hY" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A742b46547baa46d786d39a91781b3860g.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796306595" data-novo="0">há 1h16</span></div>
-    <div class="titulo">Adaptador USB-C para HDMI 4K, USB 3.0 e Carga PD - Compatibilidade com MacBook, Thunderbolt 3 e DEX Android</div>
-    <div class="preco">R$ 11,11 <s>R$ 41,99</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DVEUwWCtCM2h5NHRwRDBLM2pIVllzTkQrNzZuM2NJQzhwTFVkbHY0TWt5c0ZWR0phL0VQb1dnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DVEUwWCtCM2h5NHRwRDBLM2pIVllzTkQrNzZuM2NJQzhwTFVkbHY0TWt5c0ZWR0phL0VQb1dnPT0%26shareGroupCode%3DSGC_QlIzenFzN3o%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22254367660%26shareId%3D22254367660%26platform%3DAE%26tt%3DMG&amp;clickref=po_QDS247uXr3w4" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sfb6925f04c2a49a9b9c1654e372bc234p.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796306360" data-novo="0">há 1h20</span></div>
-    <div class="titulo">Kit de Escovas de Cabelo Profissional 3 em 1: Escova Separadora, Escova para Bebês e Escova de 3 Fileiras para Penteados e Estilização Diária</div>
-    <div class="preco">R$ 4,99 <s>R$ 25,99</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DVEUwWCtCM2h5NHN2anI1dVdJRUk5ZWZ2aU56U3hrZis2OGpIYk5KMGdHMVN2QU8yR2FsRWVBPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DVEUwWCtCM2h5NHN2anI1dVdJRUk5ZWZ2aU56U3hrZis2OGpIYk5KMGdHMVN2QU8yR2FsRWVBPT0%26shareGroupCode%3DSGC_QlIzejA4Mg%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22257413479%26shareId%3D22257413479%26platform%3DAE%26tt%3DMG&amp;clickref=po_4kqcMY7iKCpf" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/Aceeca09d357c4d509b23b8866df2c644Q.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796306360" data-novo="0">há 1h20</span></div>
-    <div class="titulo">Tomada Parede Entradas Usb Carregador Universal Dispositivo</div>
-    <div class="preco">R$ 11,44 <s>R$ 88,88</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DNlFaYmNxbm0wNWdsTktCdEEwcWNjelk3b0REMjhTSWdtYlppakcvOFY3Qm9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DNlFaYmNxbm0wNWdsTktCdEEwcWNjelk3b0REMjhTSWdtYlppakcvOFY3Qm9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzejIyMw%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22247629913%26shareId%3D22247629913%26platform%3DAE%26tt%3DMG&amp;clickref=po_ElUI8DgN5AM3" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A19a23e2b2e3c42339bff515d157dd811G.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796306115" data-novo="0">há 1h24</span></div>
-    <div class="titulo">Pasta Sanfonada A4 13 Divisórias Organizadora Para Documentos - Neverdie Store</div>
-    <div class="preco">R$ 6,30 <s>R$ 66,66</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DNlFaYmNxbm0wNWk3OTBFM3RuSUtlSDJweHR1dWZRSEtVR0dTNUZHR0pyNWZhdWJSUUkwUVJnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DNlFaYmNxbm0wNWk3OTBFM3RuSUtlSDJweHR1dWZRSEtVR0dTNUZHR0pyNWZhdWJSUUkwUVJnPT0%26shareGroupCode%3DSGC_QlIzejlsNw%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22257275044%26shareId%3D22257275044%26platform%3DAE%26tt%3DMG&amp;clickref=po_98uW97FK9pSV" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A9e17bd3a6b744edd82a502549a3dae04t.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796305871" data-novo="0">há 1h28</span></div>
-    <div class="titulo">4 Pilhas Bateria Recarregáveis AAA 2700 Mah Cartela</div>
-    <div class="preco">R$ 7,00 <s>R$ 99,99</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFck9lTm9MQ0RWS0ZmRWpUdGxFNURUMHZwemhOWHRTQkFGVEh3eTNEbEcwT01WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Ddetailshare%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFck9lTm9MQ0RWS0ZmRWpUdGxFNURUMHZwemhOWHRTQkFGVEh3eTNEbEcwT01WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzenI3dGI%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22247802761%26shareId%3D22247802761%26platform%3DAE%26tt%3DMG&amp;clickref=po_yqfYcc6QOo6E" target="_blank" rel="noopener">
-  <img src="https://api.emrede.social/alide3/uploads/ee4ca3647bf2a7434b49ff1deafb3fc5.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796305428" data-novo="0">há 1h36</span></div>
-    <div class="titulo">Right Grand Argola tipo &quot;clicker&quot; com zircônia, em titânio ASTM F136, espessura 16G (1,2 mm), estilo minimalista com cravação pavé; ideal para piercings na cart</div>
-    <div class="preco">R$ 10,44 <s>R$ 84,40</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DZGkwTFVqQ29XUExCV0p3cnI2cmsxWXNOSU9ZWjBscTRtUSt2OTdGanM4bGhTRWlDN0dhVGhRPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DZGkwTFVqQ29XUExCV0p3cnI2cmsxWXNOSU9ZWjBscTRtUSt2OTdGanM4bGhTRWlDN0dhVGhRPT0%26shareGroupCode%3DSGC_QlIzemY0bTg%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22247680362%26shareId%3D82098116511700396&amp;clickref=po_JmTk2QEaqlki" target="_blank" rel="noopener">
-  <img src="https://api.emrede.social/alide3/uploads/ca268690f9269baa12c2578c6a5d1062.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796305428" data-novo="0">há 1h36</span></div>
-    <div class="titulo">Conjunto de ferramentas de cabeleireiro, 7 peças, cerdas, cauda de rato, pente, escova de sobrancelha com tranças, creador de rabo de cavalo, pulverizador de ág</div>
-    <div class="preco">R$ 6,30 <s>R$ 46,33</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://s.click.aliexpress.com/e/_c38xPkjR" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/Af0c26677255a48ac8f6ea8e542bbcd37R.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796305125" data-novo="0">há 1h41</span></div>
-    <div class="titulo">Cesto De Roupa Suja Cesto De Armazenamento Dobrável Para Roupas Sujas - Neverdie Store</div>
-    <div class="preco">R$ 7,22 <s>R$ 55,55</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFck5YLytjQnB6Yzh0UjYrbFNmelA0RnRwcUs0alZNZDNGb0VsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFck5YLytjQnB6Yzh0UjYrbFNmelA0RnRwcUs0alZNZDNGb0VsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzemMydmQ%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22247803529%26shareId%3D22247803529%26platform%3DAE%26tt%3DMG&amp;clickref=po_80S8J0zShaH5" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/S5c2d9911daa940ae8cbef797b0b21f6fW.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796304649" data-novo="0">há 1h49</span></div>
-    <div class="titulo">Baseus cabo usb tipo c pd 20w para iphone 14 13 12 pro x 8 cabo usb c rápido para iphone cabo de carregamento usb tipo c código de fio</div>
-    <div class="preco">R$ 4,99 <s>R$ 62,24</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFclBUT2pGbTY0ejZXek1QZVp4SVRJUmVlM01hazNQSUI0RUZWR0phL0VQb1dnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFclBUT2pGbTY0ejZXek1QZVp4SVRJUmVlM01hazNQSUI0RUZWR0phL0VQb1dnPT0%26shareGroupCode%3DSGC_QlIzejJ6NDE%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22254445318%26shareId%3D22254445318%26platform%3DAE%26tt%3DMG" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A875f077df7164ea8a68557dbb212236dt.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796304649" data-novo="0">há 1h49</span></div>
-    <div class="titulo">Lixadeira de Unha Elétrica 5 em 1 Portátil Recarregável Sem Fio Manicure Pedicure Removedor Cutícula - Neverdie Store</div>
-    <div class="preco">R$ 6,30 <s>R$ 88,88</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DbXdwUEdEYnpJdnRGVjlwZ0tSMTQ2dDRXRVQxamVmN3R3eXMwV0ZJaVpBRUZWR0phL0VQb1dnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DbXdwUEdEYnpJdnRGVjlwZ0tSMTQ2dDRXRVQxamVmN3R3eXMwV0ZJaVpBRUZWR0phL0VQb1dnPT0%26shareGroupCode%3DSGC_QlIzejlqZzQ%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22257047004%26shareId%3D22257047004%26platform%3DAE%26tt%3DMG" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A6a0eab7a58fc45c7b319ea92de631889U.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796304649" data-novo="0">há 1h49</span></div>
-    <div class="titulo">Porta Pinceis e Caneta Giratório de 360° para pincéis de maquiagem</div>
-    <div class="preco">R$ 6,30 <s>R$ 29,99</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DNlFaYmNxbm0wNWdDSE1TM1RVbldMc2tENTRxclpoeU1RRWVKVk5yemdtZ0ZWR0phL0VQb1dnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DNlFaYmNxbm0wNWdDSE1TM1RVbldMc2tENTRxclpoeU1RRWVKVk5yemdtZ0ZWR0phL0VQb1dnPT0%26shareGroupCode%3DSGC_QlIzejR5djE%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22247556289%26shareId%3D22247556289%26platform%3DAE%26tt%3DMG" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A34c4f90d5a164b9fab101d18f928e7c34.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796303929" data-novo="0">há 2h01</span></div>
-    <div class="titulo">Relogio Despertador Digital Preto Sensor Temperatura Alarme Alto Visor Grande para Quarto e Escritorio</div>
-    <div class="preco">R$ 11,25 <s>R$ 40,99</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://s.click.aliexpress.com/e/_c3G6Eqw1" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/S5c2d9911daa940ae8cbef797b0b21f6fW.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796303444" data-novo="0">há 2h09</span></div>
-    <div class="titulo">Baseus cabo usb tipo c pd 20w para iphone 14 13 12 pro x 8 cabo usb c rápido para iphone cabo de carregamento usb tipo c código de fio</div>
-    <div class="preco">R$ 6,30 <s>R$ 69,78</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card" href="https://s.click.aliexpress.com/e/_c3HWDhEz" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/S1c9ca27481a14e25ad07badf837fc75b6.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796303201" data-novo="0">há 2h13</span></div>
-    <div class="titulo">Novo com luz usb 3.0 tipo-c otg adaptador tipo c usb c macho para usb fêmea conversor para samsung s20 macbook xiaomi conector otg</div>
-    <div class="preco">R$ 6,48 <s>R$ 39,32</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card" href="https://s.click.aliexpress.com/e/_c44RzFjB" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sb30d011e5dc14bb1a8c2d4f29ce72c89B.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796302727" data-novo="0">há 2h21</span></div>
-    <div class="titulo">Cabo USB C KUULAA para Cabo USB Tipo C, Cabo de Carregamento Rápido PD 60W, Cabo USB-C para Tipo-C para iPhone 16, 15, Xiaomi, Samsung, MacBook, iPad</div>
-    <div class="preco">R$ 6,30 <s>R$ 44,61</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card" href="https://s.click.aliexpress.com/e/_c4Lk77IN" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A5f154c75c2c149e79f7d0f259dd2bdbaK.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796301735" data-novo="0">há 2h37</span></div>
-    <div class="titulo">Short Calcinha Encolhe Diminui Barriga para Mulheres, Feminino Fitness Modelador De Tecido</div>
-    <div class="preco">R$ 6,30 <s>R$ 79,99</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DNlFaYmNxbm0wNWlSMzMwZDcwNHRDRmplc1A0TzFHS3duWjhDZjVkbXFKTUZWR0phL0VQb1dnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DNlFaYmNxbm0wNWlSMzMwZDcwNHRDRmplc1A0TzFHS3duWjhDZjVkbXFKTUZWR0phL0VQb1dnPT0%26shareGroupCode%3DSGC_QlIzejByMXo%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22254172530%26shareId%3D22254172530%26platform%3DAE%26tt%3DMG" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/S7ef3a929df9a494384ce89ab1d733b70C.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796298636" data-novo="0">há 3h29</span></div>
-    <div class="titulo">Pulseira Anti-Mosquito Recarregável Com LED Para Crianças Proteção Noturna E Segura Ao Ar Livre</div>
-    <div class="preco">R$ 4,99 <s>R$ 24,99</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://s.click.aliexpress.com/e/_c3ISVqzn" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/S171416b2804d4063b1fb02f956046645A.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796298345" data-novo="0">há 3h34</span></div>
-    <div class="titulo">Essager tampões de ouvido com cancelamento de ruído para dormir, tampões de ouvido de silicone macio para dormir, redução de ruído, para dormir, trabalho, estudo, viagens</div>
-    <div class="preco">R$ 7,63 <s>R$ 65,26</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DZGkwTFVqQ29XUEx0NTh4cHoxeGpzZXpFNGJxK0g4MXBhcnQ2S0VMR0dMaGhTRWlDN0dhVGhRPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DZGkwTFVqQ29XUEx0NTh4cHoxeGpzZXpFNGJxK0g4MXBhcnQ2S0VMR0dMaGhTRWlDN0dhVGhRPT0%26shareGroupCode%3DSGC_QlIzejh0ZG0%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22243297603%26shareId%3D22243297603%26platform%3DAE%26tt%3DMG" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A5f6ea76bb3b843b48777b5f0ecc2576b3.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796298108" data-novo="0">há 3h38</span></div>
-    <div class="titulo">Fone De Ouvido Bluetooth Tws M10 F9 C/ Power Bank Tela Digital - Neverdie Store</div>
-    <div class="preco">R$ 6,56 <s>R$ 92,83</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://s.click.aliexpress.com/e/_c3GMUleN" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/S7ef3a929df9a494384ce89ab1d733b70C.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796296668" data-novo="0">há 4h02</span></div>
-    <div class="titulo">Pulseira Anti-Mosquito Recarregável Com LED Para Crianças Proteção Noturna E Segura Ao Ar Livre</div>
-    <div class="preco">R$ 6,30 <s>R$ 24,99</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card" href="https://s.click.aliexpress.com/e/_c3DMdldT" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/S286c87fc3cd74ed385c40ed2dba8316cT.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796296668" data-novo="0">há 4h02</span></div>
-    <div class="titulo">Pilhas de Lítio 3V (2032) para Relógio, Brinquedo, Calculadora e Controle Remoto de Carro - Kit com 5 Unidades - Brasil</div>
-    <div class="preco">R$ 6,30 <s>R$ 32,00</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DcFBJcWlIejRyVjZrTmlxSEFMdFpHWlZtWkk2cC9DbVVSRkpaQmp5UzM2QUVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DcFBJcWlIejRyVjZrTmlxSEFMdFpHWlZtWkk2cC9DbVVSRkpaQmp5UzM2QUVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzejRwZmE%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22253698135%26shareId%3D22253698135%26platform%3DAE%26tt%3DMG&amp;clickref=po_WaGGqLSdechV" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/S9b0c024bd5c2490fa285e39aa48406abG.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796295254" data-novo="0">há 4h25</span></div>
-    <div class="titulo">Cortador e lixa de unhas para cães e gatos com luz LED e tesoura, ferramenta completa de higiene para animais de estimação.</div>
-    <div class="preco">R$ 8,14 <s>R$ 38,99</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://s.click.aliexpress.com/e/_c3MRcfWH" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sefce6179062a48eba20e13d67597180ds.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796294960" data-novo="0">há 4h30</span></div>
-    <div class="titulo">1 Peça Saco Organizador Colorido de Flanela e Camurça com Cordão, Macio e à Prova de Poeira para Bolsas de Luxo, Sapatos, Roupas, Viagem e Organização Doméstica</div>
-    <div class="preco">R$ 6,30 <s>R$ 30,17</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card" href="https://s.click.aliexpress.com/e/_c2QFxlzj" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A96241bef0e714f3699266b844e7257c5c.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796294718" data-novo="0">há 4h34</span></div>
-    <div class="titulo">Alicate Universal Profissional – Aço Carbono Emborrachado para Uso Geral</div>
-    <div class="preco">R$ 9,00 <s>R$ 100,00</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card" href="https://s.click.aliexpress.com/e/_c34frM4d" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sbc5ae3f324c24b44bbefb8e4a79beb335.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796291852" data-novo="0">há 5h22</span></div>
-    <div class="titulo">10 pçs iscas macias 6.5cm 7.5cm 8.5cm rosca tpe worm gabarito gancho pesca da carpa crankbait pesca swimbait engrenagem sabor de peixe enfrentar isca</div>
-    <div class="preco">R$ 6,89 <s>R$ 53,15</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DNlFaYmNxbm0wNWpMNTJlMVhpY0x5STNkNW1kK2dWZ1JFcmdsOTRHSy96a0ZWR0phL0VQb1dnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DNlFaYmNxbm0wNWpMNTJlMVhpY0x5STNkNW1kK2dWZ1JFcmdsOTRHSy96a0ZWR0phL0VQb1dnPT0%26shareGroupCode%3DSGC_QlIzemg1c3g%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22257230364%26shareId%3D82098119284596721&amp;clickref=po_QX8WhWwJTKpk" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A5e57086d72874b82a1458f4081410676Z.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796291551" data-novo="0">há 5h27</span></div>
-    <div class="titulo">Bomba Elétrica Universal com Carregamento USB para Galão / Garrafão de Água Digital</div>
-    <div class="preco">R$ 7,85 <s>R$ 69,90</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DNlFaYmNxbm0wNWpkR2M1a0Fsc2hBbE5DV0VHdjJDTUI5VG4zbk5SSWNUSUZWR0phL0VQb1dnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DNlFaYmNxbm0wNWpkR2M1a0Fsc2hBbE5DV0VHdjJDTUI5VG4zbk5SSWNUSUZWR0phL0VQb1dnPT0%26shareGroupCode%3DSGC_QlIzenRoMzE%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22257176769%26shareId%3D22257176769%26platform%3DAE%26tt%3DMG&amp;clickref=po_b3q4pTt5f3fA" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A3a90dcb602f648f1a83e0d18bf1449cbt.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796291303" data-novo="0">há 5h31</span></div>
-    <div class="titulo">Maçarico Culinário Profissional com Válvula Regulável para Cozinha e Confeitaria</div>
-    <div class="preco">R$ 8,60 <s>R$ 159,99</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://s.click.aliexpress.com/e/_c3GSQVwd" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/S18a112f8ea9f4397916374514507564b2.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796288153" data-novo="0">há 6h24</span></div>
-    <div class="titulo">Aparador de Pelos Elétrico Portátil Recarregável para Nariz, Orelha e Sobrancelha Masculino</div>
-    <div class="preco">R$ 6,30 <s>R$ 26,99</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DZGkwTFVqQ29XUElyM1VZOVEvTGh0NWUwbVhHa3dVU0F2OFBGWkVGb004QlN2QU8yR2FsRWVBPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DZGkwTFVqQ29XUElyM1VZOVEvTGh0NWUwbVhHa3dVU0F2OFBGWkVGb004QlN2QU8yR2FsRWVBPT0%26shareGroupCode%3DSGC_QlIzem1zYW0%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22243249710%26shareId%3D82098117058868304&amp;clickref=po_joXcmj7JbB24" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A8176ac7452c046bbb7ad46c048e3c0e7R.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796281117" data-novo="0">há 8h21</span></div>
-    <div class="titulo">Régua Extensão Elétrica 9 Tomadas 2 metros Bivolt Com 2 USB Filtro De Linha</div>
-    <div class="preco">R$ 25,87 <s>R$ 52,99</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://s.click.aliexpress.com/e/_c3U677I9" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A46b7f488153141a4b5203d056f0f5160S.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796279917" data-novo="0">há 8h41</span></div>
-    <div class="titulo">Régua Extensão Elétrica 9 Tomadas 2 metros Bivolt Com 2 USB Filtro De Linha</div>
-    <div class="preco">R$ 27,79 <s>R$ 54,99</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DNlFaYmNxbm0wNWd4cTR0bVMvL2JpWThscWJteHpneXBXblVuVU5pZ08zMEVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DNlFaYmNxbm0wNWd4cTR0bVMvL2JpWThscWJteHpneXBXblVuVU5pZ08zMEVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzejRvMWI%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22254223785%26shareId%3D22254223785%26platform%3DAE%26tt%3DMG" target="_blank" rel="noopener">
-  <img src="https://api.emrede.social/alide3/uploads/1dc355316d0514a0d74543701c5577e4.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796274564" data-novo="0">há 10h10</span></div>
-    <div class="titulo">Anime Dragon Ball Son Goku Super Saiyan Action Figure, DBZ Modelo Presentes, Figurinhas Colecionáveis para Crianças, 17cm, 6.69in, Quente</div>
-    <div class="preco">R$ 6,30 <s>R$ 46,97</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://s.click.aliexpress.com/e/_c3EFtmzX" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sbb81a9c92dcc4af38860075be9b6011eD.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796274081" data-novo="0">há 10h18</span></div>
-    <div class="titulo">Anime Dragon Ball Son Goku Super Saiyan Action Figure, DBZ Modelo Presentes, Figurinhas Colecionáveis para Crianças, 17cm, 6.69in, Quente</div>
-    <div class="preco">R$ 6,30 <s>R$ 47,30</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DbXdwUEdEYnpJdnVuWVdWcTgrNmxjLzdPOVZjNUYvTEwxTFFLTFliaXhteGZhdWJSUUkwUVJnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DbXdwUEdEYnpJdnVuWVdWcTgrNmxjLzdPOVZjNUYvTEwxTFFLTFliaXhteGZhdWJSUUkwUVJnPT0%26shareGroupCode%3DSGC_QlIzejEzeHU%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22254046823%26shareId%3D22254046823%26platform%3DAE%26tt%3DMG&amp;clickref=po_I6XViK1nZX1j" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/S1f86469c26c842eea8b2b9c0112c4f9dw.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796273121" data-novo="0">há 10h34</span></div>
-    <div class="titulo">Extensão do extensor de rede do conector 10gbps ugreen rj45 para cat8 cat7 cat6 ethernet cabo adaptador gigabit fêmea para fêmea</div>
-    <div class="preco">R$ 4,99 <s>R$ 38,17</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DVDZtUTJvQmpyWnVLcVJtV3h2UTFsTGdqTUlzckpnYXBsdUN5cnZGN0xKVlN2QU8yR2FsRWVBPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DVDZtUTJvQmpyWnVLcVJtV3h2UTFsTGdqTUlzckpnYXBsdUN5cnZGN0xKVlN2QU8yR2FsRWVBPT0%26shareGroupCode%3DSGC_QlIzemptbGw%26srcSns%3Dsns_Telegram%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22256859072%26shareId%3D22256859072%26platform%3DAE%26tt%3DMG&amp;clickref=po_7lKMPUYvKiEJ" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/Aadb3f3583d63446b84a36c6b614f0d4aR.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796272641" data-novo="0">há 10h42</span></div>
-    <div class="titulo">Corretor Postural Unissex – Colete Cervical e Cinta Ajustável para Alinhamento da Coluna e Melhoria da Postura</div>
-    <div class="preco">R$ 17,40 <s>R$ 80,00</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://s.click.aliexpress.com/e/_c3A7Cfzx" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A0ff3bf47ed29472fbc40ed4f71da33ab5.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796271462" data-novo="0">há 11h02</span></div>
-    <div class="titulo">Bolsa Organizadora de Medicamentos Primeiros Socorros Portátil para Viagem Emergência Estojo com Zíper</div>
-    <div class="preco">R$ 6,30 <s>R$ 26,99</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DNlFaYmNxbm0wNWgrek5wbjVQSmlDM2VFV21kYjlYRnhyZVhISGFVQXY1cFN2QU8yR2FsRWVBPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DNlFaYmNxbm0wNWgrek5wbjVQSmlDM2VFV21kYjlYRnhyZVhISGFVQXY1cFN2QU8yR2FsRWVBPT0%26shareGroupCode%3DSGC_QlIzemoxOQ%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22243205692%26shareId%3D22243205692%26platform%3DAE%26tt%3DMG" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A4f4fcd776c03493a8730923ee3c155993.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796270457" data-novo="0">há 11h19</span></div>
-    <div class="titulo">50 Velas Parafina Rechaud Com Suporte Alumínio Decorativas Dia dos Namorados Flutuante Casamento</div>
-    <div class="preco">R$ 6,66 <s>R$ 55,55</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://s.click.aliexpress.com/e/_c2yLdtFr" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A4f4fcd776c03493a8730923ee3c155993.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796269980" data-novo="0">há 11h27</span></div>
-    <div class="titulo">50 Velas Parafina Rechaud Com Suporte Alumínio Decorativas Dia dos Namorados Flutuante Casamento</div>
-    <div class="preco">R$ 6,66 <s>R$ 55,55</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card" href="https://nerdofertas.com/compraemgrupo/api/go/1005012834558179?from=0" target="_blank" rel="noopener">
-  <div class="semimg">🛒</div>
-  <div class="info">
-    <div class="topo"><span class="site">Nerd Ofertas</span>
-      <span class="idade" data-ts="1796267271" data-novo="0">há 12h12</span></div>
-    <div class="titulo">Toalhas Banho Grande 0,70 X 1,40m - Pintar e Bordar Maquina Padrao aleatorio</div>
-    <div class="preco">R$ 6,30 <s>R$ 88,88</s></div>
-    <div class="status">⏳ Falta 1 pessoa</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DNlFaYmNxbm0wNWc2N1BNVjlnMW8rZWV2T2I5QjFjQ0Q4OFhMbWlmenNLTUVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DNlFaYmNxbm0wNWc2N1BNVjlnMW8rZWV2T2I5QjFjQ0Q4OFhMbWlmenNLTUVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzenB6ams%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22257179148%26shareId%3D82098115816482033" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A74587a19af264a38843675ea1b8e1fd86.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796267032" data-novo="0">há 12h16</span></div>
-    <div class="titulo">Porta Papel Higiênico Suporte Auto Adesivo Aço Inox Cromado Para Parede Banheiro</div>
-    <div class="preco">R$ 6,30 <s>R$ 29,99</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://s.click.aliexpress.com/e/_c3f0sW1B" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A74587a19af264a38843675ea1b8e1fd86.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">GroupBuyFinder</span>
-      <span class="idade" data-ts="1796266559" data-novo="0">há 12h24</span></div>
-    <div class="titulo">Porta Papel Higiênico Suporte Auto Adesivo Aço Inox Cromado Para Parede Banheiro</div>
-    <div class="preco">R$ 6,30 <s>R$ 29,99</s></div>
-    <div class="status">⏳ Falta 1 pessoa (2/3)</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DNlFaYmNxbm0wNWpvRlVidWE2SWpNS3U1Rjg0YVNXZ2h3UUVUY2F2WFZnQUZWR0phL0VQb1dnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DNlFaYmNxbm0wNWpvRlVidWE2SWpNS3U1Rjg0YVNXZ2h3UUVUY2F2WFZnQUZWR0phL0VQb1dnPT0%26shareGroupCode%3DSGC_QlIzemc2bHc%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22243149791%26shareId%3D22243149791%26platform%3DAE%26tt%3DMG&amp;clickref=po_4P48WyYx9CC1" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/S3c08d620a00b4239978ba59467fd7c3e0.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796266078" data-novo="0">há 12h32</span></div>
-    <div class="titulo">[Tamanho total 0.7mm-20mm] atacado 1ct tamanho pequeno pedras moissanites soltas cor d vvs1 pedra preciosa laboratório cultivado diamantes moissanite</div>
-    <div class="preco">R$ 4,99 <s>R$ 26,13</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DNlFaYmNxbm0wNWdEbTllQW9pUHFHbWpkYUFjaGdNVmtWTGhOaTVRaHk5OEVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DNlFaYmNxbm0wNWdEbTllQW9pUHFHbWpkYUFjaGdNVmtWTGhOaTVRaHk5OEVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzenJqYmc%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22247509848%26shareId%3D22247509848%26platform%3DAE%26tt%3DMG&amp;clickref=po_5bk4HZRu3F0m" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/Se73f2ca5581e44a8a9833800b237bbe4m.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796265118" data-novo="0">há 12h48</span></div>
-    <div class="titulo">Finetoo 3 pçs calcinha boyshort de algodão feminino respirável cintura baixa cores sólidas roupa interior feminina casual esportes boxers cuecas</div>
-    <div class="preco">R$ 5,06 <s>R$ 29,59</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DVDZtUTJvQmpyWnRXbzBRaFU0OHpGU1RRZW9yakN2d2xVTER0T0NxZFdNVm9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DVDZtUTJvQmpyWnRXbzBRaFU0OHpGU1RRZW9yakN2d2xVTER0T0NxZFdNVm9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzenM0OWE%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22242796915%26shareId%3D22242796915%26platform%3DAE%26tt%3DMG&amp;clickref=po_0sfg9essluxh" target="_blank" rel="noopener">
-  <img src="https://api.emrede.social/alide3/uploads/a355f5dcde38d08937ff516c8c314863.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796264226" data-novo="0">há 13h02</span></div>
-    <div class="titulo">Ventilador de gabinete Prism 5 PRO 120 mm ARGB RGB endereçável, 16 LEDs 5050 externos, controle de velocidade inteligente PWM</div>
-    <div class="preco">R$ 8,51 <s>R$ 69,81</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2Fpayment-successful-groupbuy-br-3%3FdisableNav%3DYES%26_immersiveMode%3Dtrue%26shareGroupCode%3D800187424175065%26pha_manifest%3Dssr%26adc_strategy%3Dsnapshot%26orderId%3D8216505311672487%26wh_pid%3D300000777%252Fpayment-successful-groupbuy-br-3%26wh_ttid%3Dadc&amp;clickref=po_B0ZpS5ydC3Kp" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/A0c59873a16d84beeb1fbdbb46756065aZ.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796264226" data-novo="0">há 13h02</span></div>
-    <div class="titulo">Esponja de Banho Massageadora com Alça para Limpeza Profunda</div>
-    <div class="preco">R$ 4,99 <s>R$ 79,99</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DVDZtUTJvQmpyWnNUTEh4RWNodngwVDU0M01sR3dwODZpWkIva0FsMHY1UUZWR0phL0VQb1dnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DVDZtUTJvQmpyWnNUTEh4RWNodngwVDU0M01sR3dwODZpWkIva0FsMHY1UUZWR0phL0VQb1dnPT0%26shareGroupCode%3DSGC_QlIzemwybnI%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22242766542%26shareId%3D82098114048793829&amp;clickref=po_66Uh5IYQzz8j" target="_blank" rel="noopener">
-  <img src="https://ae-pic-a1.aliexpress-media.com/kf/Af7355f48e8244bb08ef625adfa98a3b9G.png" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796264226" data-novo="0">há 13h02</span></div>
-    <div class="titulo">Kit com 5 Pano Mágico Microfibra Limpa Facil 30x30 Multiuso Ultra Soft Sem Fiapos</div>
-    <div class="preco">R$ 5,99 <s>R$ 34,99</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a>
-<a class="card" href="https://www.awin1.com/cread.php?awinmid=18879&amp;awinaffid=2927307&amp;ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DcFBJcWlIejRyVjR0WVpXMGpsd2pxMnBLcnRHN3pRb29ROWFVTlAxemlrTmhTRWlDN0dhVGhRPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DcFBJcWlIejRyVjR0WVpXMGpsd2pxMnBLcnRHN3pRb29ROWFVTlAxemlrTmhTRWlDN0dhVGhRPT0%26shareGroupCode%3DSGC_QlIzenF1cnE%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22253724446%26shareId%3D82098116493607730&amp;clickref=po_exkd4y173Zt6" target="_blank" rel="noopener">
-  <img src="https://api.emrede.social/alide3/uploads/b7707d89002c03cdc2c61a21c9f1774d.jpg" loading="lazy" alt="">
-  <div class="info">
-    <div class="topo"><span class="site">Achou.pro</span>
-      <span class="idade" data-ts="1796264226" data-novo="0">há 13h02</span></div>
-    <div class="titulo">Kit com até 3 Espátulas de Silicone Fechadas – Cor Preta, Utensílios de Cozinha</div>
-    <div class="preco">R$ 6,30 <s>R$ 40,00</s></div>
-    <div class="status">⏳ Última Vaga</div>
-  </div>
-</a></div>
+<main>
+  <div id="avisos"></div>
+  <div class="resumo" id="resumo"></div>
+  <div class="grade" id="grade"></div>
+  <p class="dica">Os sites são varridos sozinhos a cada poucos minutos. O botão <b>Atualizar</b> busca a lista mais recente.<br>
+  Vaga única fecha rápido: se o link abrir "criar grupo", alguém já completou.</p>
+</main>
+<div id="toast"></div>
+
 <script>
-function tempo(ts){const m=Math.floor((Date.now()/1000-ts)/60);
-  return m<1?'agora':(m<60?'há '+m+' min':'há '+Math.floor(m/60)+'h'+String(m%60).padStart(2,'0'));}
-function atualiza(){
-  const ha=document.getElementById('ha'); if(ha) ha.textContent='('+tempo(+ha.dataset.ts)+')';
-  document.querySelectorAll('.idade').forEach(e=>{
-    e.textContent=(e.dataset.novo==='1'?'NOVO • ':'')+'listado '+tempo(+e.dataset.ts);});
+const DADOS_INICIAIS = {"atualizado": 1796311557, "itens": [{"titulo": "Desodorante Corporal Não Pegajoso 200ml, Unissex, 8 Fragrâncias Refrescantes, Spray Pós-Banho, Aroma Leve e Duradouro", "preco": "R$ 6,30", "preco_original": "R$ 43,00", "status": "Falta 1 pessoa", "link": "https://nerdofertas.com/compraemgrupo/api/go/1005012628455904?from=0", "imagem": "", "site": "Nerd Ofertas", "primeiro": 1796311557}, {"titulo": "Women's Shockproof Breathable Push Up Bra Sports Bra Short Women's Lingerie Polyester Breathable", "preco": "R$ 6,30", "preco_original": "R$ 49,52", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFck5ORm5OL0R6L3R4dEUxbTEveFMwamhMSUgvK0g1RWJ3Qm9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFck5ORm5OL0R6L3R4dEUxbTEveFMwamhMSUgvK0g1RWJ3Qm9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzenJyMw%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22247853943%26shareId%3D22247853943%26platform%3DAE%26nocache%3D17963068767726952", "imagem": "https://api.emrede.social/alide3/uploads/8899c5d0dfbc3a611a209c3a09bc4727.jpg", "site": "Achou.pro", "primeiro": 1796311557}, {"titulo": "Toalhas Banho Grande 0,70 X 1,40m - Pintar e Bordar Maquina Padrao aleatorio - Neverdie Store", "preco": "R$ 6,30", "preco_original": "R$ 88,88", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c37lxBvn", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Aa14ba1bc2a7c4cf7bb74d4d274bdd129Z.png", "site": "GroupBuyFinder", "primeiro": 1796311557}, {"titulo": "Desodorante Corporal Não Pegajoso 200ml, Unissex, 8 Fragrâncias Refrescantes, Spray Pós-Banho, Aroma Leve e Duradouro", "preco": "R$ 6,30", "preco_original": "R$ 43,00", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c3Q7l48h", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/S13e789871e464197b7c2387859f859aaG.png", "site": "GroupBuyFinder", "primeiro": 1796311557}, {"titulo": "Tapete Redondo De Papel Descartável Air Fryer Antiaderente Para Cozimento 50 Unidades", "preco": "R$ 6,30", "preco_original": "R$ 55,55", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c3A2357F", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A1143ca3cf3464760894dc01f94a125cab.png", "site": "GroupBuyFinder", "primeiro": 1796311557}, {"titulo": "Women's Shockproof Breathable Push Up Bra Sports Bra Short Women's Lingerie Polyester Breathable", "preco": "R$ 6,30", "preco_original": "R$ 49,52", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c4KZ7Ovb", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/S46476848a28b495095e3bc9071028921g.jpg", "site": "GroupBuyFinder", "primeiro": 1796311203}, {"titulo": "Pisca Pisca Fita LED RGB 10M Com Controle Por Voz e App Bluetooth USB Decoração de natal - Neverdie Store", "preco": "R$ 12,33", "preco_original": "R$ 88,88", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFck53U09zWTAya0VWSFNHWDNZN0wxQzNCQ0k2QnNGcDJaeG9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFck53U09zWTAya0VWSFNHWDNZN0wxQzNCQ0k2QnNGcDJaeG9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzenl3Nm0%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22254500440%26shareId%3D82098119157480207&clickref=po_aCsrycyCFnQ1", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A83c394c118bd4da58b585a20c2c7b63cR.png", "site": "Achou.pro", "primeiro": 1796310977}, {"titulo": "Toalhas Banho Grande 0,70 X 1,40m - Pintar e Bordar Maquina Padrao aleatorio - Neverdie Store", "preco": "R$ 6,30", "preco_original": "R$ 88,88", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DMVdFNGFCU0NjaE8rd3RhVkpzUFJzZTBzL1pQbXdmRXVyZVhISGFVQXY1cFN2QU8yR2FsRWVBPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DMVdFNGFCU0NjaE8rd3RhVkpzUFJzZTBzL1pQbXdmRXVyZVhISGFVQXY1cFN2QU8yR2FsRWVBPT0%26shareGroupCode%3DSGC_QlIzenIxcGQ%26srcSns%3Dsns_Telegram%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22243504047%26shareId%3D22243504047%26platform%3DAE%26tt%3DMG&clickref=po_75LTA6F4h5Pl", "imagem": "https://api.emrede.social/alide3/uploads/8a04027be6e09cb7617f3ff958210cd1.jpg", "site": "Achou.pro", "primeiro": 1796310977}, {"titulo": "Kit Cortador De Unha Manicure Portatil Estojo Pinca Tesoura C/Organizador de couro de luxo", "preco": "R$ 5,99", "preco_original": "R$ 29,99", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFck9idEFRSy90dUFWeFlEM1crTEEzREFBS09jN0x3QjBxeGZhdWJSUUkwUVJnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFck9idEFRSy90dUFWeFlEM1crTEEzREFBS09jN0x3QjBxeGZhdWJSUUkwUVJnPT0%26shareGroupCode%3DSGC_QlIzemhuN3g%26srcSns%3Dsns_Telegram%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22254502005%26shareId%3D22254502005%26platform%3DAE%26tt%3DMG&clickref=po_g1d0T1TPa9UT", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A4a00f2c194ff4d048115c246f5d1f410j.jpg", "site": "Achou.pro", "primeiro": 1796310977}, {"titulo": "Toalhas Banho Grande 0,70 X 1,40m - Pintar e Bordar Maquina Padrao aleatorio - Neverdie Store", "preco": "R$ 6,30", "preco_original": "R$ 88,88", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c4PshSMD", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Aa14ba1bc2a7c4cf7bb74d4d274bdd129Z.png", "site": "GroupBuyFinder", "primeiro": 1796310977}, {"titulo": "Máquina de Cortar Cabelo Elétrica Dragão - Loja Toemcasa", "preco": "R$ 6,30", "preco_original": "R$ 88,88", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c4BA9iS5", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A9df2159ab306440ab0efb4ce77cff6b78.png", "site": "GroupBuyFinder", "primeiro": 1796310977}, {"titulo": "Suporte Magnético para Celular com Ventosa a Vácuo, Ajuste Universal Rotativo, Suporte Multifuncional para Carro", "preco": "R$ 6,74", "preco_original": "R$ 63,48", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c40nv4iN", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A39856fec10554194b2d6adb52f6c2180z.png", "site": "GroupBuyFinder", "primeiro": 1796310977}, {"titulo": "Banquinhos Banquetas Banco Dobrável Camping Pesca - Neverdie Store", "preco": "R$ 6,66", "preco_original": "R$ 55,55", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c3PsXXqt", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A57de03c43cb949b88e7546c3987fdaedI.png", "site": "GroupBuyFinder", "primeiro": 1796310977}, {"titulo": "KIT 24 Caneta Gel Colorgel Perfumadas Com Glitter  - Neverdie Store", "preco": "R$ 6,30", "preco_original": "R$ 27,22", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c4orGqLP", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/S76534ef70b474b5c9509d9da9d263bcfr.png", "site": "GroupBuyFinder", "primeiro": 1796310722}, {"titulo": "Kit de Ferramentas Magnéticas de Precisão com 24 Peças para Pequenos Reparos em Celulares, PCs, Notebooks e Óculos - Loja Toemcasa", "preco": "R$ 4,99", "preco_original": "R$ 66,66", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFck5VbUlvMmtyeFRYM0c1SDBTb01hcVdEZ1NGUWhlL1g2VUVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFck5VbUlvMmtyeFRYM0c1SDBTb01hcVdEZ1NGUWhlL1g2VUVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzenk4bQ%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22247876328%26shareId%3D22247876328%26platform%3DAE%26tt%3DMG&clickref=po_h6LJAucmFmf7", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A590c343c099342bd915059e34bb281a52.png", "site": "Achou.pro", "primeiro": 1796310487}, {"titulo": "Garrafa De Café Premium Isolamento Térmica 500 mL com Xícara Copo", "preco": "R$ 13,40", "preco_original": "R$ 109,99", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFck15b1RnWjEwSlIrUXdyQ2paakdodk5CM2c3ell5ZEJuMEZWR0phL0VQb1dnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFck15b1RnWjEwSlIrUXdyQ2paakdodk5CM2c3ell5ZEJuMEZWR0phL0VQb1dnPT0%26shareGroupCode%3DSGC_QlIzejFvcnk%26srcSns%3Dcom.whatsapp.w4b%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22247850766%26shareId%3D82098117682708156&clickref=po_yOKWYmjJhxP5", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A4e5a46c0b5a04f07b437ef3be14ade68w.png", "site": "Achou.pro", "primeiro": 1796310487}, {"titulo": "12 Pares meias, Meias poliéster, Meias masculinas, Meias, Meias respiráveis verão, Meias finas, Meias masculinas cano médio", "preco": "R$ 11,11", "preco_original": "R$ 55,56", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFck5PRUt5dDVLbE5PalRSZ0VEQ3I0Vzl2OFBGWkVGb004QlN2QU8yR2FsRWVBPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFck5PRUt5dDVLbE5PalRSZ0VEQ3I0Vzl2OFBGWkVGb004QlN2QU8yR2FsRWVBPT0%26shareGroupCode%3DSGC_QlIzemR6Yg%26srcSns%3Dsns_Telegram%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22257519011%26shareId%3D22257519011%26platform%3DAE%26nocache%3D17963044039919788&clickref=po_dPHFFMeN0kuj", "imagem": "https://api.emrede.social/alide3/uploads/21c858ccff9b94028b3728fdb4148461.jpg", "site": "Achou.pro", "primeiro": 1796310487}, {"titulo": "Lixa Lixadeira Elétrica De Pé ELÉTRICO Recarregável Gira 360° Conveniente", "preco": "R$ 6,30", "preco_original": "R$ 88,88", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c3py31Zr", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Ae39f1bb13df4470090f8653b819bb3caT.png", "site": "GroupBuyFinder", "primeiro": 1796310487}, {"titulo": "Acendedor Fogão Churrasqueira Isqueiro Eletrônico Recarregável USB - Neverdie Store", "preco": "R$ 6,30", "preco_original": "R$ 133,33", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFclB4OU5zUVRpd3JIcTlGbXJLcGxLK1dCRVgyZ1BnUVJGTm9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFclB4OU5zUVRpd3JIcTlGbXJLcGxLK1dCRVgyZ1BnUVJGTm9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzend4eTA%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22243497693%26shareId%3D82098113932373310", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A04baff486be44b8d8665223461b40e25y.png", "site": "Achou.pro", "primeiro": 1796310009}, {"titulo": "Boia Infantil Colete 3 Tamanhos Inflável Brinquedo Piscina Praia Lago - Neverdie Store", "preco": "R$ 4,99", "preco_original": "R$ 55,55", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFck14NGVJWnFobDhxckNaeGg4STF2VndIK2ZzTjFJaWw0Vm9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFck14NGVJWnFobDhxckNaeGg4STF2VndIK2ZzTjFJaWw0Vm9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzejd2NGM%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22254489240%26shareId%3D22254489240%26platform%3DAE&clickref=po_8RzItrw95RSb", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Ae3d68ef8e3b94e5a80c55c1681c03563w.png", "site": "Achou.pro", "primeiro": 1796310009}, {"titulo": "Lixa Lixadeira Elétrica De Pé ELÉTRICO Recarregável Gira 360° Conveniente", "preco": "R$ 4,99", "preco_original": "R$ 88,88", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFck43T2gyT05SM2g5TnN6ODhMSDRQOS9GTkluUHFqY1psNWZhdWJSUUkwUVJnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFck43T2gyT05SM2g5TnN6ODhMSDRQOS9GTkluUHFqY1psNWZhdWJSUUkwUVJnPT0%26shareGroupCode%3DSGC_QlIzemdvNGs%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22243495270%26shareId%3D82098117063468931&clickref=po_dlzmdbDiTXf2", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Ae39f1bb13df4470090f8653b819bb3caT.png", "site": "Achou.pro", "primeiro": 1796310009}, {"titulo": "Elástico Cadeira de Jantar Capa, Slipcovers geométricos, estiramento Seat Case, Casamento, Hotel, Banquete, Sala de estar, 1Pc", "preco": "R$ 6,30", "preco_original": "R$ 19,45", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DRWI1VG45eDVLM0wzblFLVGp1OGI5NExPSFF6aVJxcUN1R01kNU5wWEhiTm9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DRWI1VG45eDVLM0wzblFLVGp1OGI5NExPSFF6aVJxcUN1R01kNU5wWEhiTm9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzejd3bw%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22257452778%26shareId%3D22257452778%26platform%3DAE%26tt%3DMG&clickref=po_zkUy6SFHcfEp", "imagem": "https://api.emrede.social/alide3/uploads/54ce11bc6ad1313eb72972d17b0be1b1.jpg", "site": "Achou.pro", "primeiro": 1796310009}, {"titulo": "Caneta Depiladora Aparadora Para Sobrancelhas,Nariz, Buço. Portatil Elétrica Recarregável USB", "preco": "R$ 6,30", "preco_original": "R$ 69,99", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c3iGKgzx", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A64edb10d408a422aa14a6fc274456b07P.png", "site": "GroupBuyFinder", "primeiro": 1796310009}, {"titulo": "Capa Protetora Universal, 5 Capa, De Mergulho, Transparente", "preco": "R$ 6,30", "preco_original": "R$ 44,00", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFck1UUlExdkYxSjRVZHN6ODhMSDRQOS9GTkluUHFqY1psNWZhdWJSUUkwUVJnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFck1UUlExdkYxSjRVZHN6ODhMSDRQOS9GTkluUHFqY1psNWZhdWJSUUkwUVJnPT0%26shareGroupCode%3DSGC_QlIzenY4a3I%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22257556730%26shareId%3D82098117063468931&clickref=po_NRbfq2P8mcg4", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A914335b6fc894c94a6deb17bffdf0c2bz.png", "site": "Achou.pro", "primeiro": 1796309772}, {"titulo": "Acendedor Fogão Churrasqueira Isqueiro Eletrônico Recarregável USB - Neverdie Store", "preco": "R$ 6,30", "preco_original": "R$ 133,33", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c3AsHvit", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A04baff486be44b8d8665223461b40e25y.png", "site": "GroupBuyFinder", "primeiro": 1796309772}, {"titulo": "Kit 3 Pulseiras Femininas Douradas Coração Strass Ajustáveis 6cm", "preco": "R$ 6,30", "preco_original": "R$ 30,99", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c4KRvb5X", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Sdebcdf43dd0240f7b983f516c3b691c0Y.jpg", "site": "GroupBuyFinder", "primeiro": 1796309772}, {"titulo": "Women's Shockproof Breathable Push Up Bra Sports Bra Short Women's Lingerie Polyester Breathable", "preco": "R$ 6,30", "preco_original": "R$ 49,52", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFck0wY3UvT2hOK3RhOE4xQ0dXSURvYWNmbE9JUFhvL2ovdG9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFck0wY3UvT2hOK3RhOE4xQ0dXSURvYWNmbE9JUFhvL2ovdG9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzendzaTk%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22257555833%26shareId%3D22257555833%26platform%3DAE%26tt%3DMG", "imagem": "https://api.emrede.social/alide3/uploads/bb94a2032c2bf5e9c33732bd3794c999.jpg", "site": "Achou.pro", "primeiro": 1796309568}, {"titulo": "Brinquedo Interativo para Gatos Bola que Rola Sozinha com Cauda Falsa Recarregável e Segura", "preco": "R$ 6,30", "preco_original": "R$ 29,99", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DRWI1VG45eDVLM0pyRXBtanNWT1VidVhReVVZeDhXZjRPeUI0U0l4YStKeG9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DRWI1VG45eDVLM0pyRXBtanNWT1VidVhReVVZeDhXZjRPeUI0U0l4YStKeG9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzejQ0YW0%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22254403731%26shareId%3D22254403731%26platform%3DAE%26tt%3DMG&clickref=po_Fsaq7MiJjxxI", "imagem": "https://api.emrede.social/alide3/uploads/2fb301c07a324f3fd16fd23109d0aba6.jpg", "site": "Achou.pro", "primeiro": 1796309568}, {"titulo": "Mini Selador de Embalagens – Seladora a Vácuo Portátil Recarregável USB com Cortador", "preco": "R$ 9,33", "preco_original": "R$ 83,74", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DZGkwTFVqQ29XUEl1NnJsTHJoem4wdTVEbjhUdlV0VjVhMWY5QjN2U0lYbG9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DZGkwTFVqQ29XUEl1NnJsTHJoem4wdTVEbjhUdlV0VjVhMWY5QjN2U0lYbG9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzejRzM2I%26srcSns%3Dsns_Telegram%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22243233797%26shareId%3D22243233797%26platform%3DAE%26tt%3DMG&clickref=po_paZvsHoRGdpQ", "imagem": "https://api.emrede.social/alide3/uploads/e76422d693a06df8eb0ab33314b121f5.jpg", "site": "Achou.pro", "primeiro": 1796309568}, {"titulo": "Luminária Cordão Fio De Luz De Led Estrelas Decoração - Neverdie Store", "preco": "R$ 15,00", "preco_original": "R$ 66,66", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DZGkwTFVqQ29XUExwQ0E0YW9FS2REYlBOb0RXdG9GcEZ5cVl2YkNGNkJBMEZWR0phL0VQb1dnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DZGkwTFVqQ29XUExwQ0E0YW9FS2REYlBOb0RXdG9GcEZ5cVl2YkNGNkJBMEZWR0phL0VQb1dnPT0%26shareGroupCode%3DSGC_QlIzem8yNGQ%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22254244431%26shareId%3D82098113603775506", "imagem": "https://api.emrede.social/alide3/uploads/a1bbbebb201493ebd8a7dcc558d7bf40.jpg", "site": "Achou.pro", "primeiro": 1796309568}, {"titulo": "Vamos enviar de acordo com a cor do produto na imagem, por favor compre conforme a cor do produto na imagem do SKU.", "preco": "R$ 6,75", "preco_original": "R$ 46,69", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DNlFaYmNxbm0wNWozK3FlV0wzdk1GbWpkYUFjaGdNVmtWTGhOaTVRaHk5OEVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DNlFaYmNxbm0wNWozK3FlV0wzdk1GbWpkYUFjaGdNVmtWTGhOaTVRaHk5OEVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzemxwdDA%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22247600224%26shareId%3D22247600224%26platform%3DAE%26tt%3DMG&clickref=po_qGqyZuRmLhhp", "imagem": "https://api.emrede.social/alide3/uploads/0865a5485af509c8a2022e9db56fce4a.jpg", "site": "Achou.pro", "primeiro": 1796309568}, {"titulo": "Women's Shockproof Breathable Push Up Bra Sports Bra Short Women's Lingerie Polyester Breathable", "preco": "R$ 6,30", "preco_original": "R$ 49,52", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c3rr7zY5", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/S46476848a28b495095e3bc9071028921g.jpg", "site": "GroupBuyFinder", "primeiro": 1796309568}, {"titulo": "Toalhas Banho Grande 0,70 X 1,40m - Pintar e Bordar Maquina Padrao aleatorio - Neverdie Store", "preco": "R$ 6,30", "preco_original": "R$ 88,88", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c4m0cHmv", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Aa14ba1bc2a7c4cf7bb74d4d274bdd129Z.png", "site": "GroupBuyFinder", "primeiro": 1796309568}, {"titulo": "Garrafa De Café Premium Isolamento Térmica 500 mL com Xícara Copo", "preco": "R$ 11,00", "preco_original": "R$ 99,99", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c4E7oeHb", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A4e5a46c0b5a04f07b437ef3be14ade68w.png", "site": "GroupBuyFinder", "primeiro": 1796309568}, {"titulo": "Luminária/Luz/Luz de Emergência pra Parede c/ Placa Solar 100 Led Sensor de Presença Com 3 Funções-ENVIO IMEDIATO P/ TODO BRASIL", "preco": "R$ 6,30", "preco_original": "R$ 88,88", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c2IjTNqH", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A75540e1e45a04b84ae4786548c5a3d53N.png", "site": "GroupBuyFinder", "primeiro": 1796309568}, {"titulo": "1 Pair Right Grand Brincos de argola Huggie com dobradiça, estilo clássico e minimalista, em titânio ASTM F136 (calibre 18G) com banho de platina; leves, hipoal", "preco": "R$ 4,99", "preco_original": "R$ 55,63", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DRWI1VG45eDVLM0lUdzRBSXhkd2VnVndaM2t2Z01KMnp2TjRYMHd4Z3NRNEVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DRWI1VG45eDVLM0lUdzRBSXhkd2VnVndaM2t2Z01KMnp2TjRYMHd4Z3NRNEVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzem9vOA%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22247776261%26shareId%3D22247776261%26platform%3DAE%26tt%3DMG&clickref=po_ncwFYvJGHA0d", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/S5aaff27eba1e41fa827b43c743844e53D.jpg", "site": "Achou.pro", "primeiro": 1796308514}, {"titulo": "Porta Talheres Gaveta Organizador Separador Cozinha Colher Garfo Faca Divisoria Pratico - Neverdie Store", "preco": "R$ 7,00", "preco_original": "R$ 88,88", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFck9sLzBDRlhJbUNHRlpYOUt6UEFpYzhhcnQ2S0VMR0dMaGhTRWlDN0dhVGhRPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFck9sLzBDRlhJbUNHRlpYOUt6UEFpYzhhcnQ2S0VMR0dMaGhTRWlDN0dhVGhRPT0%26shareGroupCode%3DSGC_QlIzenN3bjU%26srcSns%3Dsns_More%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22247827418%26shareId%3D82098116970262360", "imagem": "https://api.emrede.social/alide3/uploads/d109ba443b70b7a0aeb5c97fedac6970.jpg", "site": "Achou.pro", "primeiro": 1796308274}, {"titulo": "Pente Alisador Multi-funcional Elétrico Aquecimento - Neverdie Store", "preco": "R$ 19,00", "preco_original": "R$ 133,33", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DbXdwUEdEYnpJdnRLWXNtRTJvOHpVbU1KTlc0Zkc0TFZsdUN5cnZGN0xKVlN2QU8yR2FsRWVBPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DbXdwUEdEYnpJdnRLWXNtRTJvOHpVbU1KTlc0Zkc0TFZsdUN5cnZGN0xKVlN2QU8yR2FsRWVBPT0%26shareGroupCode%3DSGC_QlIzejRicA%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22257094270%26shareId%3D22257094270%26platform%3DAE%26tt%3DMG&clickref=po_azP9DJfABjLk", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Aa7475a372ead46e4a2934547cb1872d5o.png", "site": "Achou.pro", "primeiro": 1796308036}, {"titulo": "Joelheira Térmica Elétrica USB com Calor Infravermelho Ajustável para Alívio Diário das Dores", "preco": "R$ 13,24", "preco_original": "R$ 44,99", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c4lhMIVT", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Sd09676d56dd2401f859da764b25f2631h.jpg", "site": "GroupBuyFinder", "primeiro": 1796308036}, {"titulo": "Multimetro Digital Profissional Cabo Multi Teste Portátil", "preco": "R$ 6,30", "preco_original": "R$ 68,88", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFck53ZHJaWHBRUlhoOUdlZGRndzh1MU1ROWFVTlAxemlrTmhTRWlDN0dhVGhRPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFck53ZHJaWHBRUlhoOUdlZGRndzh1MU1ROWFVTlAxemlrTmhTRWlDN0dhVGhRPT0%26shareGroupCode%3DSGC_QlIzemoxdmE%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22247812221%26shareId%3D22247812221%26platform%3DAE%26tt%3DMG&clickref=po_OjDn6D4NO8Qs", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Ab0bb0d4b6139422c8ef9c5aa561f21dbc.png", "site": "Achou.pro", "primeiro": 1796307317}, {"titulo": "Adaptador USB-C para HDMI 4K, USB 3.0 e Carga PD - Compatibilidade com MacBook, Thunderbolt 3 e DEX Android", "preco": "R$ 11,11", "preco_original": "R$ 41,99", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DRWI1VG45eDVLM0pmUW1IemVycUtjRkpqSGR0ay9KTDRmNzlveEl6dXdJNVN2QU8yR2FsRWVBPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DRWI1VG45eDVLM0pmUW1IemVycUtjRkpqSGR0ay9KTDRmNzlveEl6dXdJNVN2QU8yR2FsRWVBPT0%26shareGroupCode%3DSGC_QlIzenYza3U%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22243377631%26shareId%3D22243377631%26platform%3DAE%26tt%3DMG&clickref=po_LTVEZpoye2hY", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A742b46547baa46d786d39a91781b3860g.jpg", "site": "Achou.pro", "primeiro": 1796306595}, {"titulo": "Kit de Escovas de Cabelo Profissional 3 em 1: Escova Separadora, Escova para Bebês e Escova de 3 Fileiras para Penteados e Estilização Diária", "preco": "R$ 4,99", "preco_original": "R$ 25,99", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DVEUwWCtCM2h5NHRwRDBLM2pIVllzTkQrNzZuM2NJQzhwTFVkbHY0TWt5c0ZWR0phL0VQb1dnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DVEUwWCtCM2h5NHRwRDBLM2pIVllzTkQrNzZuM2NJQzhwTFVkbHY0TWt5c0ZWR0phL0VQb1dnPT0%26shareGroupCode%3DSGC_QlIzenFzN3o%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22254367660%26shareId%3D22254367660%26platform%3DAE%26tt%3DMG&clickref=po_QDS247uXr3w4", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Sfb6925f04c2a49a9b9c1654e372bc234p.jpg", "site": "Achou.pro", "primeiro": 1796306360}, {"titulo": "Tomada Parede Entradas Usb Carregador Universal Dispositivo", "preco": "R$ 11,44", "preco_original": "R$ 88,88", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DVEUwWCtCM2h5NHN2anI1dVdJRUk5ZWZ2aU56U3hrZis2OGpIYk5KMGdHMVN2QU8yR2FsRWVBPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DVEUwWCtCM2h5NHN2anI1dVdJRUk5ZWZ2aU56U3hrZis2OGpIYk5KMGdHMVN2QU8yR2FsRWVBPT0%26shareGroupCode%3DSGC_QlIzejA4Mg%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22257413479%26shareId%3D22257413479%26platform%3DAE%26tt%3DMG&clickref=po_4kqcMY7iKCpf", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Aceeca09d357c4d509b23b8866df2c644Q.png", "site": "Achou.pro", "primeiro": 1796306360}, {"titulo": "Pasta Sanfonada A4 13 Divisórias Organizadora Para Documentos - Neverdie Store", "preco": "R$ 6,30", "preco_original": "R$ 66,66", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DNlFaYmNxbm0wNWdsTktCdEEwcWNjelk3b0REMjhTSWdtYlppakcvOFY3Qm9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DNlFaYmNxbm0wNWdsTktCdEEwcWNjelk3b0REMjhTSWdtYlppakcvOFY3Qm9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzejIyMw%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22247629913%26shareId%3D22247629913%26platform%3DAE%26tt%3DMG&clickref=po_ElUI8DgN5AM3", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A19a23e2b2e3c42339bff515d157dd811G.png", "site": "Achou.pro", "primeiro": 1796306115}, {"titulo": "Right Grand Argola tipo \"clicker\" com zircônia, em titânio ASTM F136, espessura 16G (1,2 mm), estilo minimalista com cravação pavé; ideal para piercings na cart", "preco": "R$ 10,44", "preco_original": "R$ 84,40", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFck9lTm9MQ0RWS0ZmRWpUdGxFNURUMHZwemhOWHRTQkFGVEh3eTNEbEcwT01WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Ddetailshare%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFck9lTm9MQ0RWS0ZmRWpUdGxFNURUMHZwemhOWHRTQkFGVEh3eTNEbEcwT01WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzenI3dGI%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22247802761%26shareId%3D22247802761%26platform%3DAE%26tt%3DMG&clickref=po_yqfYcc6QOo6E", "imagem": "https://api.emrede.social/alide3/uploads/ee4ca3647bf2a7434b49ff1deafb3fc5.jpg", "site": "Achou.pro", "primeiro": 1796305428}, {"titulo": "Conjunto de ferramentas de cabeleireiro, 7 peças, cerdas, cauda de rato, pente, escova de sobrancelha com tranças, creador de rabo de cavalo, pulverizador de ág", "preco": "R$ 6,30", "preco_original": "R$ 46,33", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DZGkwTFVqQ29XUExCV0p3cnI2cmsxWXNOSU9ZWjBscTRtUSt2OTdGanM4bGhTRWlDN0dhVGhRPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DZGkwTFVqQ29XUExCV0p3cnI2cmsxWXNOSU9ZWjBscTRtUSt2OTdGanM4bGhTRWlDN0dhVGhRPT0%26shareGroupCode%3DSGC_QlIzemY0bTg%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22247680362%26shareId%3D82098116511700396&clickref=po_JmTk2QEaqlki", "imagem": "https://api.emrede.social/alide3/uploads/ca268690f9269baa12c2578c6a5d1062.jpg", "site": "Achou.pro", "primeiro": 1796305428}, {"titulo": "Cesto De Roupa Suja Cesto De Armazenamento Dobrável Para Roupas Sujas - Neverdie Store", "preco": "R$ 7,22", "preco_original": "R$ 55,55", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c38xPkjR", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Af0c26677255a48ac8f6ea8e542bbcd37R.png", "site": "GroupBuyFinder", "primeiro": 1796305125}, {"titulo": "Baseus cabo usb tipo c pd 20w para iphone 14 13 12 pro x 8 cabo usb c rápido para iphone cabo de carregamento usb tipo c código de fio", "preco": "R$ 4,99", "preco_original": "R$ 62,24", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFck5YLytjQnB6Yzh0UjYrbFNmelA0RnRwcUs0alZNZDNGb0VsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFck5YLytjQnB6Yzh0UjYrbFNmelA0RnRwcUs0alZNZDNGb0VsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzemMydmQ%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22247803529%26shareId%3D22247803529%26platform%3DAE%26tt%3DMG&clickref=po_80S8J0zShaH5", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/S5c2d9911daa940ae8cbef797b0b21f6fW.jpg", "site": "Achou.pro", "primeiro": 1796304649}, {"titulo": "Lixadeira de Unha Elétrica 5 em 1 Portátil Recarregável Sem Fio Manicure Pedicure Removedor Cutícula - Neverdie Store", "preco": "R$ 6,30", "preco_original": "R$ 88,88", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DL0hHYnpxZzlFclBUT2pGbTY0ejZXek1QZVp4SVRJUmVlM01hazNQSUI0RUZWR0phL0VQb1dnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DL0hHYnpxZzlFclBUT2pGbTY0ejZXek1QZVp4SVRJUmVlM01hazNQSUI0RUZWR0phL0VQb1dnPT0%26shareGroupCode%3DSGC_QlIzejJ6NDE%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22254445318%26shareId%3D22254445318%26platform%3DAE%26tt%3DMG", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A875f077df7164ea8a68557dbb212236dt.png", "site": "Achou.pro", "primeiro": 1796304649}, {"titulo": "Porta Pinceis e Caneta Giratório de 360° para pincéis de maquiagem", "preco": "R$ 6,30", "preco_original": "R$ 29,99", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DbXdwUEdEYnpJdnRGVjlwZ0tSMTQ2dDRXRVQxamVmN3R3eXMwV0ZJaVpBRUZWR0phL0VQb1dnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DbXdwUEdEYnpJdnRGVjlwZ0tSMTQ2dDRXRVQxamVmN3R3eXMwV0ZJaVpBRUZWR0phL0VQb1dnPT0%26shareGroupCode%3DSGC_QlIzejlqZzQ%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22257047004%26shareId%3D22257047004%26platform%3DAE%26tt%3DMG", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A6a0eab7a58fc45c7b319ea92de631889U.jpg", "site": "Achou.pro", "primeiro": 1796304649}, {"titulo": "Relogio Despertador Digital Preto Sensor Temperatura Alarme Alto Visor Grande para Quarto e Escritorio", "preco": "R$ 11,25", "preco_original": "R$ 40,99", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DNlFaYmNxbm0wNWdDSE1TM1RVbldMc2tENTRxclpoeU1RRWVKVk5yemdtZ0ZWR0phL0VQb1dnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DNlFaYmNxbm0wNWdDSE1TM1RVbldMc2tENTRxclpoeU1RRWVKVk5yemdtZ0ZWR0phL0VQb1dnPT0%26shareGroupCode%3DSGC_QlIzejR5djE%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22247556289%26shareId%3D22247556289%26platform%3DAE%26tt%3DMG", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A34c4f90d5a164b9fab101d18f928e7c34.jpg", "site": "Achou.pro", "primeiro": 1796303929}, {"titulo": "Baseus cabo usb tipo c pd 20w para iphone 14 13 12 pro x 8 cabo usb c rápido para iphone cabo de carregamento usb tipo c código de fio", "preco": "R$ 6,30", "preco_original": "R$ 69,78", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c3G6Eqw1", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/S5c2d9911daa940ae8cbef797b0b21f6fW.jpg", "site": "GroupBuyFinder", "primeiro": 1796303444}, {"titulo": "Novo com luz usb 3.0 tipo-c otg adaptador tipo c usb c macho para usb fêmea conversor para samsung s20 macbook xiaomi conector otg", "preco": "R$ 6,48", "preco_original": "R$ 39,32", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c3HWDhEz", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/S1c9ca27481a14e25ad07badf837fc75b6.jpg", "site": "GroupBuyFinder", "primeiro": 1796303201}, {"titulo": "Cabo USB C KUULAA para Cabo USB Tipo C, Cabo de Carregamento Rápido PD 60W, Cabo USB-C para Tipo-C para iPhone 16, 15, Xiaomi, Samsung, MacBook, iPad", "preco": "R$ 6,30", "preco_original": "R$ 44,61", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c44RzFjB", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Sb30d011e5dc14bb1a8c2d4f29ce72c89B.jpg", "site": "GroupBuyFinder", "primeiro": 1796302727}, {"titulo": "Pulseira Anti-Mosquito Recarregável Com LED Para Crianças Proteção Noturna E Segura Ao Ar Livre", "preco": "R$ 4,99", "preco_original": "R$ 24,99", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DNlFaYmNxbm0wNWlSMzMwZDcwNHRDRmplc1A0TzFHS3duWjhDZjVkbXFKTUZWR0phL0VQb1dnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DNlFaYmNxbm0wNWlSMzMwZDcwNHRDRmplc1A0TzFHS3duWjhDZjVkbXFKTUZWR0phL0VQb1dnPT0%26shareGroupCode%3DSGC_QlIzejByMXo%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22254172530%26shareId%3D22254172530%26platform%3DAE%26tt%3DMG", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/S7ef3a929df9a494384ce89ab1d733b70C.jpg", "site": "Achou.pro", "primeiro": 1796298636}, {"titulo": "Essager tampões de ouvido com cancelamento de ruído para dormir, tampões de ouvido de silicone macio para dormir, redução de ruído, para dormir, trabalho, estudo, viagens", "preco": "R$ 7,63", "preco_original": "R$ 65,26", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c3ISVqzn", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/S171416b2804d4063b1fb02f956046645A.jpg", "site": "GroupBuyFinder", "primeiro": 1796298345}, {"titulo": "Fone De Ouvido Bluetooth Tws M10 F9 C/ Power Bank Tela Digital - Neverdie Store", "preco": "R$ 6,56", "preco_original": "R$ 92,83", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DZGkwTFVqQ29XUEx0NTh4cHoxeGpzZXpFNGJxK0g4MXBhcnQ2S0VMR0dMaGhTRWlDN0dhVGhRPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DZGkwTFVqQ29XUEx0NTh4cHoxeGpzZXpFNGJxK0g4MXBhcnQ2S0VMR0dMaGhTRWlDN0dhVGhRPT0%26shareGroupCode%3DSGC_QlIzejh0ZG0%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22243297603%26shareId%3D22243297603%26platform%3DAE%26tt%3DMG", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A5f6ea76bb3b843b48777b5f0ecc2576b3.png", "site": "Achou.pro", "primeiro": 1796298108}, {"titulo": "Pulseira Anti-Mosquito Recarregável Com LED Para Crianças Proteção Noturna E Segura Ao Ar Livre", "preco": "R$ 6,30", "preco_original": "R$ 24,99", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c3GMUleN", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/S7ef3a929df9a494384ce89ab1d733b70C.jpg", "site": "GroupBuyFinder", "primeiro": 1796296668}, {"titulo": "Pilhas de Lítio 3V (2032) para Relógio, Brinquedo, Calculadora e Controle Remoto de Carro - Kit com 5 Unidades - Brasil", "preco": "R$ 6,30", "preco_original": "R$ 32,00", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c3DMdldT", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/S286c87fc3cd74ed385c40ed2dba8316cT.jpg", "site": "GroupBuyFinder", "primeiro": 1796296668}, {"titulo": "1 Peça Saco Organizador Colorido de Flanela e Camurça com Cordão, Macio e à Prova de Poeira para Bolsas de Luxo, Sapatos, Roupas, Viagem e Organização Doméstica", "preco": "R$ 6,30", "preco_original": "R$ 30,17", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c3MRcfWH", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Sefce6179062a48eba20e13d67597180ds.jpg", "site": "GroupBuyFinder", "primeiro": 1796294960}, {"titulo": "Alicate Universal Profissional – Aço Carbono Emborrachado para Uso Geral", "preco": "R$ 9,00", "preco_original": "R$ 100,00", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c2QFxlzj", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A96241bef0e714f3699266b844e7257c5c.png", "site": "GroupBuyFinder", "primeiro": 1796294718}, {"titulo": "10 pçs iscas macias 6.5cm 7.5cm 8.5cm rosca tpe worm gabarito gancho pesca da carpa crankbait pesca swimbait engrenagem sabor de peixe enfrentar isca", "preco": "R$ 6,89", "preco_original": "R$ 53,15", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c34frM4d", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Sbc5ae3f324c24b44bbefb8e4a79beb335.jpg", "site": "GroupBuyFinder", "primeiro": 1796291852}, {"titulo": "Maçarico Culinário Profissional com Válvula Regulável para Cozinha e Confeitaria", "preco": "R$ 8,60", "preco_original": "R$ 159,99", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DNlFaYmNxbm0wNWpkR2M1a0Fsc2hBbE5DV0VHdjJDTUI5VG4zbk5SSWNUSUZWR0phL0VQb1dnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DNlFaYmNxbm0wNWpkR2M1a0Fsc2hBbE5DV0VHdjJDTUI5VG4zbk5SSWNUSUZWR0phL0VQb1dnPT0%26shareGroupCode%3DSGC_QlIzenRoMzE%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22257176769%26shareId%3D22257176769%26platform%3DAE%26tt%3DMG&clickref=po_b3q4pTt5f3fA", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A3a90dcb602f648f1a83e0d18bf1449cbt.png", "site": "Achou.pro", "primeiro": 1796291303}, {"titulo": "Aparador de Pelos Elétrico Portátil Recarregável para Nariz, Orelha e Sobrancelha Masculino", "preco": "R$ 6,30", "preco_original": "R$ 26,99", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c3GSQVwd", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/S18a112f8ea9f4397916374514507564b2.jpg", "site": "GroupBuyFinder", "primeiro": 1796288153}, {"titulo": "Régua Extensão Elétrica 9 Tomadas 2 metros Bivolt Com 2 USB Filtro De Linha", "preco": "R$ 25,87", "preco_original": "R$ 52,99", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DZGkwTFVqQ29XUElyM1VZOVEvTGh0NWUwbVhHa3dVU0F2OFBGWkVGb004QlN2QU8yR2FsRWVBPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DZGkwTFVqQ29XUElyM1VZOVEvTGh0NWUwbVhHa3dVU0F2OFBGWkVGb004QlN2QU8yR2FsRWVBPT0%26shareGroupCode%3DSGC_QlIzem1zYW0%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22243249710%26shareId%3D82098117058868304&clickref=po_joXcmj7JbB24", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A8176ac7452c046bbb7ad46c048e3c0e7R.jpg", "site": "Achou.pro", "primeiro": 1796281117}, {"titulo": "Régua Extensão Elétrica 9 Tomadas 2 metros Bivolt Com 2 USB Filtro De Linha", "preco": "R$ 27,79", "preco_original": "R$ 54,99", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c3U677I9", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A46b7f488153141a4b5203d056f0f5160S.jpg", "site": "GroupBuyFinder", "primeiro": 1796279917}, {"titulo": "Anime Dragon Ball Son Goku Super Saiyan Action Figure, DBZ Modelo Presentes, Figurinhas Colecionáveis para Crianças, 17cm, 6.69in, Quente", "preco": "R$ 6,30", "preco_original": "R$ 46,97", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DNlFaYmNxbm0wNWd4cTR0bVMvL2JpWThscWJteHpneXBXblVuVU5pZ08zMEVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DNlFaYmNxbm0wNWd4cTR0bVMvL2JpWThscWJteHpneXBXblVuVU5pZ08zMEVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzejRvMWI%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22254223785%26shareId%3D22254223785%26platform%3DAE%26tt%3DMG", "imagem": "https://api.emrede.social/alide3/uploads/1dc355316d0514a0d74543701c5577e4.jpg", "site": "Achou.pro", "primeiro": 1796274564}, {"titulo": "Anime Dragon Ball Son Goku Super Saiyan Action Figure, DBZ Modelo Presentes, Figurinhas Colecionáveis para Crianças, 17cm, 6.69in, Quente", "preco": "R$ 6,30", "preco_original": "R$ 47,30", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c3EFtmzX", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Sbb81a9c92dcc4af38860075be9b6011eD.jpg", "site": "GroupBuyFinder", "primeiro": 1796274081}, {"titulo": "Extensão do extensor de rede do conector 10gbps ugreen rj45 para cat8 cat7 cat6 ethernet cabo adaptador gigabit fêmea para fêmea", "preco": "R$ 4,99", "preco_original": "R$ 38,17", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DbXdwUEdEYnpJdnVuWVdWcTgrNmxjLzdPOVZjNUYvTEwxTFFLTFliaXhteGZhdWJSUUkwUVJnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DbXdwUEdEYnpJdnVuWVdWcTgrNmxjLzdPOVZjNUYvTEwxTFFLTFliaXhteGZhdWJSUUkwUVJnPT0%26shareGroupCode%3DSGC_QlIzejEzeHU%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22254046823%26shareId%3D22254046823%26platform%3DAE%26tt%3DMG&clickref=po_I6XViK1nZX1j", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/S1f86469c26c842eea8b2b9c0112c4f9dw.jpg", "site": "Achou.pro", "primeiro": 1796273121}, {"titulo": "Corretor Postural Unissex – Colete Cervical e Cinta Ajustável para Alinhamento da Coluna e Melhoria da Postura", "preco": "R$ 17,40", "preco_original": "R$ 80,00", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DVDZtUTJvQmpyWnVLcVJtV3h2UTFsTGdqTUlzckpnYXBsdUN5cnZGN0xKVlN2QU8yR2FsRWVBPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DVDZtUTJvQmpyWnVLcVJtV3h2UTFsTGdqTUlzckpnYXBsdUN5cnZGN0xKVlN2QU8yR2FsRWVBPT0%26shareGroupCode%3DSGC_QlIzemptbGw%26srcSns%3Dsns_Telegram%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22256859072%26shareId%3D22256859072%26platform%3DAE%26tt%3DMG&clickref=po_7lKMPUYvKiEJ", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Aadb3f3583d63446b84a36c6b614f0d4aR.png", "site": "Achou.pro", "primeiro": 1796272641}, {"titulo": "Bolsa Organizadora de Medicamentos Primeiros Socorros Portátil para Viagem Emergência Estojo com Zíper", "preco": "R$ 6,30", "preco_original": "R$ 26,99", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c3A7Cfzx", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A0ff3bf47ed29472fbc40ed4f71da33ab5.jpg", "site": "GroupBuyFinder", "primeiro": 1796271462}, {"titulo": "50 Velas Parafina Rechaud Com Suporte Alumínio Decorativas Dia dos Namorados Flutuante Casamento", "preco": "R$ 6,66", "preco_original": "R$ 55,55", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DNlFaYmNxbm0wNWgrek5wbjVQSmlDM2VFV21kYjlYRnhyZVhISGFVQXY1cFN2QU8yR2FsRWVBPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DNlFaYmNxbm0wNWgrek5wbjVQSmlDM2VFV21kYjlYRnhyZVhISGFVQXY1cFN2QU8yR2FsRWVBPT0%26shareGroupCode%3DSGC_QlIzemoxOQ%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22243205692%26shareId%3D22243205692%26platform%3DAE%26tt%3DMG", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A4f4fcd776c03493a8730923ee3c155993.png", "site": "Achou.pro", "primeiro": 1796270457}, {"titulo": "50 Velas Parafina Rechaud Com Suporte Alumínio Decorativas Dia dos Namorados Flutuante Casamento", "preco": "R$ 6,66", "preco_original": "R$ 55,55", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c2yLdtFr", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A4f4fcd776c03493a8730923ee3c155993.png", "site": "GroupBuyFinder", "primeiro": 1796269980}, {"titulo": "Toalhas Banho Grande 0,70 X 1,40m - Pintar e Bordar Maquina Padrao aleatorio", "preco": "R$ 6,30", "preco_original": "R$ 88,88", "status": "Falta 1 pessoa", "link": "https://nerdofertas.com/compraemgrupo/api/go/1005012834558179?from=0", "imagem": "", "site": "Nerd Ofertas", "primeiro": 1796267271}, {"titulo": "Porta Papel Higiênico Suporte Auto Adesivo Aço Inox Cromado Para Parede Banheiro", "preco": "R$ 6,30", "preco_original": "R$ 29,99", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DNlFaYmNxbm0wNWc2N1BNVjlnMW8rZWV2T2I5QjFjQ0Q4OFhMbWlmenNLTUVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DNlFaYmNxbm0wNWc2N1BNVjlnMW8rZWV2T2I5QjFjQ0Q4OFhMbWlmenNLTUVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzenB6ams%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22257179148%26shareId%3D82098115816482033", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A74587a19af264a38843675ea1b8e1fd86.jpg", "site": "Achou.pro", "primeiro": 1796267032}, {"titulo": "Porta Papel Higiênico Suporte Auto Adesivo Aço Inox Cromado Para Parede Banheiro", "preco": "R$ 6,30", "preco_original": "R$ 29,99", "status": "Falta 1 pessoa (2/3)", "link": "https://s.click.aliexpress.com/e/_c3f0sW1B", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A74587a19af264a38843675ea1b8e1fd86.jpg", "site": "GroupBuyFinder", "primeiro": 1796266559}, {"titulo": "[Tamanho total 0.7mm-20mm] atacado 1ct tamanho pequeno pedras moissanites soltas cor d vvs1 pedra preciosa laboratório cultivado diamantes moissanite", "preco": "R$ 4,99", "preco_original": "R$ 26,13", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DNlFaYmNxbm0wNWpvRlVidWE2SWpNS3U1Rjg0YVNXZ2h3UUVUY2F2WFZnQUZWR0phL0VQb1dnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DNlFaYmNxbm0wNWpvRlVidWE2SWpNS3U1Rjg0YVNXZ2h3UUVUY2F2WFZnQUZWR0phL0VQb1dnPT0%26shareGroupCode%3DSGC_QlIzemc2bHc%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22243149791%26shareId%3D22243149791%26platform%3DAE%26tt%3DMG&clickref=po_4P48WyYx9CC1", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/S3c08d620a00b4239978ba59467fd7c3e0.jpg", "site": "Achou.pro", "primeiro": 1796266078}, {"titulo": "Ventilador de gabinete Prism 5 PRO 120 mm ARGB RGB endereçável, 16 LEDs 5050 externos, controle de velocidade inteligente PWM", "preco": "R$ 8,51", "preco_original": "R$ 69,81", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DVDZtUTJvQmpyWnRXbzBRaFU0OHpGU1RRZW9yakN2d2xVTER0T0NxZFdNVm9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DVDZtUTJvQmpyWnRXbzBRaFU0OHpGU1RRZW9yakN2d2xVTER0T0NxZFdNVm9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzenM0OWE%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22242796915%26shareId%3D22242796915%26platform%3DAE%26tt%3DMG&clickref=po_0sfg9essluxh", "imagem": "https://api.emrede.social/alide3/uploads/a355f5dcde38d08937ff516c8c314863.jpg", "site": "Achou.pro", "primeiro": 1796264226}, {"titulo": "Esponja de Banho Massageadora com Alça para Limpeza Profunda", "preco": "R$ 4,99", "preco_original": "R$ 79,99", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2Fpayment-successful-groupbuy-br-3%3FdisableNav%3DYES%26_immersiveMode%3Dtrue%26shareGroupCode%3D800187424175065%26pha_manifest%3Dssr%26adc_strategy%3Dsnapshot%26orderId%3D8216505311672487%26wh_pid%3D300000777%252Fpayment-successful-groupbuy-br-3%26wh_ttid%3Dadc&clickref=po_B0ZpS5ydC3Kp", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/A0c59873a16d84beeb1fbdbb46756065aZ.png", "site": "Achou.pro", "primeiro": 1796264226}, {"titulo": "Kit com 5 Pano Mágico Microfibra Limpa Facil 30x30 Multiuso Ultra Soft Sem Fiapos", "preco": "R$ 5,99", "preco_original": "R$ 34,99", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DVDZtUTJvQmpyWnNUTEh4RWNodngwVDU0M01sR3dwODZpWkIva0FsMHY1UUZWR0phL0VQb1dnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DVDZtUTJvQmpyWnNUTEh4RWNodngwVDU0M01sR3dwODZpWkIva0FsMHY1UUZWR0phL0VQb1dnPT0%26shareGroupCode%3DSGC_QlIzemwybnI%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22242766542%26shareId%3D82098114048793829&clickref=po_66Uh5IYQzz8j", "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Af7355f48e8244bb08ef625adfa98a3b9G.png", "site": "Achou.pro", "primeiro": 1796264226}, {"titulo": "Kit com até 3 Espátulas de Silicone Fechadas – Cor Preta, Utensílios de Cozinha", "preco": "R$ 6,30", "preco_original": "R$ 40,00", "status": "Última Vaga", "link": "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DcFBJcWlIejRyVjR0WVpXMGpsd2pxMnBLcnRHN3pRb29ROWFVTlAxemlrTmhTRWlDN0dhVGhRPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DcFBJcWlIejRyVjR0WVpXMGpsd2pxMnBLcnRHN3pRb29ROWFVTlAxemlrTmhTRWlDN0dhVGhRPT0%26shareGroupCode%3DSGC_QlIzenF1cnE%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22253724446%26shareId%3D82098116493607730&clickref=po_exkd4y173Zt6", "imagem": "https://api.emrede.social/alide3/uploads/b7707d89002c03cdc2c61a21c9f1774d.jpg", "site": "Achou.pro", "primeiro": 1796264226}], "erros": []};
+let dados = DADOS_INICIAIS || {itens: [], atualizado: 0};
+let filtroSite = "Todos";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function valor(p){ const m = String(p||"").match(/([\d.]+,\d{2})/); return m ? parseFloat(m[1].replace(/\./g,"").replace(",", ".")) : Infinity; }
+function desconto(i){ const a = valor(i.preco), b = valor(i.preco_original); return (isFinite(a) && isFinite(b) && b > 0) ? 1 - a/b : 0; }
+function tempo(ts){ const m = Math.floor((Date.now()/1000 - ts)/60);
+  return m < 1 ? "agora" : m < 60 ? `há ${m} min` : `há ${Math.floor(m/60)}h${String(m%60).padStart(2,"0")}`; }
+
+function horaTexto(ts){
+  const d = new Date(ts*1000), hoje = new Date();
+  const hh = d.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"});
+  return d.toDateString() === hoje.toDateString() ? hh : d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}) + " " + hh;
 }
-atualiza(); setInterval(atualiza,30000);
+
+function status(){
+  const ts = dados.atualizado || 0;
+  $("hora").textContent = ts ? horaTexto(ts) : "–";
+  $("ha").textContent = ts ? `(${tempo(ts)})` : "";
+  const min = (Date.now()/1000 - ts)/60;
+  $("ponto").className = "ponto" + (min > 30 ? " verm" : min > 12 ? " amar" : "");
+  document.querySelectorAll(".idade").forEach(e => e.textContent = tempo(+e.dataset.ts));
+}
+
+function chips(){
+  const sites = ["Todos", ...new Set(dados.itens.map(i => i.site))];
+  if (!sites.includes(filtroSite)) filtroSite = "Todos";
+  $("chips").innerHTML = sites.map(s => {
+    const n = s === "Todos" ? dados.itens.length : dados.itens.filter(i => i.site === s).length;
+    return `<button class="chip${s===filtroSite?" on":""}" data-s="${esc(s)}">${esc(s)} · ${n}</button>`;
+  }).join("");
+  $("chips").querySelectorAll(".chip").forEach(b => b.onclick = () => { filtroSite = b.dataset.s; render(); });
+}
+
+function render(){
+  chips();
+  const q = $("busca").value.trim().toLowerCase();
+  let lista = dados.itens.filter(i => (filtroSite === "Todos" || i.site === filtroSite) &&
+                                      (!q || i.titulo.toLowerCase().includes(q)));
+  const ord = $("ordem").value;
+  if (ord === "barato") lista.sort((a,b) => valor(a.preco) - valor(b.preco));
+  else if (ord === "desconto") lista.sort((a,b) => desconto(b) - desconto(a));
+  else lista.sort((a,b) => (b.primeiro||0) - (a.primeiro||0));
+
+  $("qtd").textContent = dados.itens.length;
+  $("resumo").textContent = (q || filtroSite !== "Todos") ? `${lista.length} de ${dados.itens.length} grupos` : "";
+  const agora = Date.now()/1000;
+  $("grade").innerHTML = lista.map(i => {
+    const novo = agora - (i.primeiro||0) < 20*60;
+    const img = i.imagem ? `<img src="${esc(i.imagem)}" loading="lazy" alt="" referrerpolicy="no-referrer">` : `<div class="semimg">🛒</div>`;
+    const orig = i.preco_original ? `<s>${esc(i.preco_original)}</s>` : "";
+    return `<a class="card${novo?" novo":""}" href="${esc(i.link||"#")}" target="_blank" rel="noopener">
+      ${img}
+      <div class="info">
+        <div class="linha1"><span class="site">${esc(i.site)}</span>
+          <span>${novo?'<span class="tag">NOVO</span>':""}<span class="idade" data-ts="${i.primeiro||0}">${tempo(i.primeiro||0)}</span></span></div>
+        <div class="titulo">${esc(i.titulo)}</div>
+        <div class="preco">${esc(i.preco)}${orig}</div>
+        <div class="st">⏳ ${esc(i.status)}</div>
+      </div></a>`;
+  }).join("") || `<p class="vazio">Nenhum grupo com 1 vaga ${q||filtroSite!=="Todos" ? "nesse filtro" : "agora"}.</p>`;
+  $("avisos").innerHTML = (dados.erros||[]).map(e => `<div class="aviso">⚠️ ${esc(e[0])}: não respondeu na última varredura</div>`).join("");
+  status();
+}
+
+function toast(msg){ const t = $("toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2600); }
+
+async function atualizar(manual){
+  const btn = $("btnAtualizar");
+  if (manual) btn.classList.add("girando");
+  try {
+    const r = await fetch("dados.json?t=" + Date.now(), {cache: "no-store"});
+    if (!r.ok) throw new Error(r.status);
+    const novo = await r.json();
+    const antes = new Set(dados.itens.map(i => i.link));
+    const novos = novo.itens.filter(i => !antes.has(i.link)).length;
+    const mudou = novo.atualizado !== dados.atualizado;
+    dados = novo; render();
+    if (manual) toast(mudou ? (novos ? `${novos} grupo${novos>1?"s":""} novo${novos>1?"s":""}` : "Lista atualizada") : "Já está na versão mais recente");
+  } catch (e) {
+    if (manual) toast("Sem conexão com a lista. Tente de novo.");
+  } finally {
+    setTimeout(() => btn.classList.remove("girando"), 400);
+  }
+}
+
+$("btnAtualizar").onclick = () => atualizar(true);
+$("busca").oninput = render;
+$("ordem").onchange = render;
+document.addEventListener("visibilitychange", () => { if (!document.hidden) atualizar(false); });
+setInterval(() => atualizar(false), 60000);
+setInterval(status, 20000);
+render();
+if (!DADOS_INICIAIS) atualizar(false);
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
-</body></html>
+</body>
+</html>

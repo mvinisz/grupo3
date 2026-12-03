@@ -1,0 +1,17 @@
+{
+ "name": "Grupo de 3 — Falta 1",
+ "short_name": "Grupo de 3",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0f0f10",
+ "theme_color": "#141414",
+ "icons": [
+  {
+   "src": "icone.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any maskable"
+  }
+ ]
+}
