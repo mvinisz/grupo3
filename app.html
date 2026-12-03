@@ -59,6 +59,14 @@
   .status .atraso.verm{color:var(--verm)}
   main{padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
   .resumo{font-size:13px;color:var(--sub);margin:0 2px 10px}
+  .secao{margin-bottom:22px}
+  .secao h2{display:flex;align-items:baseline;gap:8px;font-size:16px;margin:4px 2px 10px}
+  .secao h2 .n{font-size:13px;font-weight:600;color:var(--sub)}
+  .secao h2 .desde{font-size:13px;font-weight:400;color:var(--sub)}
+  .secao-novos h2{color:var(--verde)}
+  .secao-novos .card{border-color:rgba(46,204,113,.55)}
+  .nada-novo{font-size:14px;color:var(--sub);background:var(--card);border:1px dashed var(--linha);
+    border-radius:var(--raio);padding:14px;margin:0}
   .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
   .card{display:flex;gap:10px;background:var(--card);border:1px solid var(--linha);border-radius:12px;
     padding:10px;color:inherit;text-decoration:none;position:relative}
@@ -117,8 +125,8 @@
 <main>
   <div id="avisos"></div>
   <div class="resumo" id="resumo" aria-live="polite"></div>
-  <div class="grade" id="grade"><div class="carregando" aria-label="Carregando grupos"><div class="esq"></div><div class="esq"></div><div class="esq"></div></div></div>
-  <p class="dica">Os sites são varridos sozinhos a cada poucos minutos. O botão <b>Atualizar</b> busca a lista mais recente.<br>
+  <div id="grade"><div class="carregando" aria-label="Carregando grupos"><div class="esq"></div><div class="esq"></div><div class="esq"></div></div></div>
+  <p class="dica">Os sites são varridos sozinhos a cada poucos minutos. O botão <b>Atualizar</b> busca a lista mais recente e move o que você já viu para "Já listados".<br>
   Vaga única fecha rápido: se o link abrir "criar grupo", alguém já completou.</p>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -127,6 +135,17 @@
 const DADOS_INICIAIS = /*__DADOS__*/null;
 let dados = DADOS_INICIAIS || {itens: [], atualizado: 0};
 let filtroSite = "Todos";
+
+// "Vistos": o que já estava na lista na sua última atualização (fica salvo no aparelho)
+const CHAVE = "g3_vistos";
+let vistos = null, vistosDesde = 0;
+function lerVistos(){ try { const v = JSON.parse(localStorage.getItem(CHAVE) || "null");
+  if (v && Array.isArray(v.links)) { vistos = new Set(v.links); vistosDesde = v.ts || 0; } } catch(e) {} }
+function salvarVistos(){ try { localStorage.setItem(CHAVE, JSON.stringify({links:[...vistos], ts:vistosDesde})); } catch(e) {} }
+function marcarTudoVisto(){
+  vistos = new Set(dados.itens.map(i => i.link)); vistosDesde = Math.floor(Date.now()/1000); salvarVistos(); }
+function garantirVistos(){ if (!vistos && dados.atualizado) marcarTudoVisto(); }   // 1ª vez: nada é "novo"
+lerVistos();
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -163,6 +182,20 @@ function chips(){
   $("chips").querySelectorAll(".chip").forEach(b => b.onclick = () => { filtroSite = b.dataset.s; render(); });
 }
 
+function card(i){
+  const img = i.imagem ? `<img src="${esc(i.imagem)}" loading="lazy" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;semimg&quot;>🛒</div>'">` : `<div class="semimg">🛒</div>`;
+  const orig = i.preco_original ? `<s>${esc(i.preco_original)}</s>` : "";
+  return `<a class="card" href="${esc(i.link||"#")}" target="_blank" rel="noopener">
+    ${img}
+    <div class="info">
+      <div class="linha1"><span class="site">${esc(i.site)}</span>
+        <span class="idade" data-ts="${i.primeiro||0}">${tempo(i.primeiro||0)}</span></div>
+      <div class="titulo">${esc(i.titulo)}</div>
+      <div class="preco">${esc(i.preco)}${orig}</div>
+      <div class="st">⏳ ${esc(i.status)}</div>
+    </div></a>`;
+}
+
 let falhouCarregar = false;
 function render(){
   if (!dados.atualizado) {
@@ -171,6 +204,7 @@ function render(){
       : $("grade").innerHTML;
     status(); return;
   }
+  garantirVistos();
   chips();
   const q = $("busca").value.trim().toLowerCase();
   let lista = dados.itens.filter(i => (filtroSite === "Todos" || i.site === filtroSite) &&
@@ -180,23 +214,24 @@ function render(){
   else if (ord === "desconto") lista.sort((a,b) => desconto(b) - desconto(a));
   else lista.sort((a,b) => (b.primeiro||0) - (a.primeiro||0));
 
+  const novos = lista.filter(i => !vistos.has(i.link));
+  const antigos = lista.filter(i => vistos.has(i.link));
   $("qtd").textContent = dados.itens.length;
   $("resumo").textContent = (q || filtroSite !== "Todos") ? `${lista.length} de ${dados.itens.length} grupos` : "";
-  const agora = Date.now()/1000;
-  $("grade").innerHTML = lista.map(i => {
-    const novo = agora - (i.primeiro||0) < 10*60;
-    const img = i.imagem ? `<img src="${esc(i.imagem)}" loading="lazy" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;semimg&quot;>🛒</div>'">` : `<div class="semimg">🛒</div>`;
-    const orig = i.preco_original ? `<s>${esc(i.preco_original)}</s>` : "";
-    return `<a class="card" href="${esc(i.link||"#")}" target="_blank" rel="noopener">
-      ${img}
-      <div class="info">
-        <div class="linha1"><span class="site">${esc(i.site)}</span>
-          <span>${novo?'<span class="tag">NOVO</span>':""}<span class="idade" data-ts="${i.primeiro||0}">${tempo(i.primeiro||0)}</span></span></div>
-        <div class="titulo">${esc(i.titulo)}</div>
-        <div class="preco">${esc(i.preco)}${orig}</div>
-        <div class="st">⏳ ${esc(i.status)}</div>
-      </div></a>`;
-  }).join("") || `<p class="vazio">Nenhum grupo com 1 vaga ${q||filtroSite!=="Todos" ? "nesse filtro" : "agora"}.</p>`;
+  const filtrando = q || filtroSite !== "Todos";
+  const desde = vistosDesde ? horaTexto(vistosDesde) : "";
+
+  const secNovos = `<section class="secao secao-novos" aria-labelledby="tNovos">
+      <h2 id="tNovos">Novos <span class="n">${novos.length}</span> <span class="desde">desde a sua última atualização${desde ? " (" + desde + ")" : ""}</span></h2>
+      ${novos.length ? `<div class="grade">${novos.map(card).join("")}</div>`
+        : `<p class="nada-novo">Nenhum grupo novo${filtrando ? " nesse filtro" : ""} desde ${desde || "a última atualização"}. Toque em <b>Atualizar</b> mais tarde para conferir.</p>`}
+    </section>`;
+  const secAntigos = `<section class="secao" aria-labelledby="tAntigos">
+      <h2 id="tAntigos">Já listados <span class="n">${antigos.length}</span></h2>
+      ${antigos.length ? `<div class="grade">${antigos.map(card).join("")}</div>`
+        : `<p class="vazio">Nenhum grupo ${filtrando ? "nesse filtro" : "aqui ainda"}.</p>`}
+    </section>`;
+  $("grade").innerHTML = secNovos + secAntigos;
   $("avisos").innerHTML = (dados.erros||[]).map(e => `<div class="aviso">⚠️ ${esc(e[0])}: não respondeu na última varredura</div>`).join("");
   status();
 }
@@ -213,11 +248,12 @@ async function atualizar(manual){
     const r = await fetch("dados.json?t=" + Date.now(), {cache: "no-store"});
     if (!r.ok) throw new Error(r.status);
     const novo = await r.json();
-    const antes = new Set(dados.itens.map(i => i.link));
-    const novos = novo.itens.filter(i => !antes.has(i.link)).length;
-    const mudou = novo.atualizado !== dados.atualizado;
+    if (manual && dados.atualizado) marcarTudoVisto();      // o que você já viu desce para "Já listados"
     dados = novo; falhouCarregar = false; render();
-    if (manual) toast(mudou ? (novos ? `${novos} grupo${novos>1?"s":""} novo${novos>1?"s":""}` : "Lista atualizada") : "Já está na versão mais recente");
+    if (manual) {
+      const n = dados.itens.filter(i => !vistos.has(i.link)).length;
+      toast(n ? `${n} grupo${n>1?"s":""} novo${n>1?"s":""} desde a última atualização` : "Nenhum grupo novo desde a última atualização");
+    }
   } catch (e) {
     if (!dados.atualizado) { falhouCarregar = true; render(); }
     if (manual) toast("Não deu para buscar a lista. Confira a internet e tente de novo.");
