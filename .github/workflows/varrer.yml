@@ -30,9 +30,13 @@ jobs:
           cache-dependency-path: requirements.txt
 
       - name: Instalar navegador
+        timeout-minutes: 12
         run: |
           pip install -r requirements.txt
-          python -m playwright install --with-deps chromium
+          for tentativa in 1 2 3; do
+            timeout 240 python -m playwright install --with-deps chromium && break
+            echo "instalação travou, tentando de novo ($tentativa)"
+          done
 
       - name: Varrer e publicar (a cada 4 min por ~55 min)
         env:
