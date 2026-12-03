@@ -1,7 +1,8 @@
 name: Varrer grupos de 3
 
 # Cada execução fica ~55 min varrendo os sites a cada 4 min e publicando.
-# O agendamento abaixo só serve para iniciar a próxima execução.
+# Ao terminar, cada execução inicia a próxima (o agendamento do GitHub
+# falha com frequência e fica só como reserva).
 on:
   schedule:
     - cron: "*/30 * * * *"
@@ -9,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: varrer
@@ -51,3 +53,9 @@ jobs:
             espera=$((240 - (SECONDS - inicio)))
             [ $espera -gt 0 ] && sleep $espera
           done
+
+      - name: Iniciar a próxima execução
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run varrer.yml --ref main -R ${{ github.repository }}
