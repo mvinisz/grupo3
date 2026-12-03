@@ -13,20 +13,30 @@
 <title>Grupo de 3 · Falta 1</title>
 <style>
   :root{
-    --bg:#0f0f10; --card:#1a1a1c; --linha:#2a2a2e; --txt:#f2f2f2; --sub:#9a9aa2;
-    --lar:#ff6a00; --verde:#2ecc71; --amar:#f5b400; --verm:#ff4d4f;
+    /* superfícies e texto */
+    --bg:#0f0f10; --card:#1a1a1c; --linha:#2e2e33; --txt:#f2f2f2; --sub:#a3a3ab; --apagado:#8c8c94;
+    /* ação e estados */
+    --lar:#ff6a00; --lar-fundo:#2a1a0d; --verde:#2ecc71; --amar:#f5b400; --verm:#ff5c5e;
+    /* medidas */
+    --toque:44px; --raio:12px; --largura:1100px;
   }
+  :focus-visible{outline:2px solid var(--lar);outline-offset:2px}
+  .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:var(--bg);color:var(--txt);
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
   header{position:sticky;top:0;z-index:5;background:rgba(20,20,20,.96);backdrop-filter:blur(8px);
     padding:calc(10px + env(safe-area-inset-top)) 14px 10px;border-bottom:1px solid var(--linha)}
+  header>*,main{max-width:var(--largura);margin-left:auto;margin-right:auto}
   .topo{display:flex;align-items:center;gap:10px}
   .marca{font-weight:800;font-size:18px;letter-spacing:-.2px;flex:1}
   .marca b{color:var(--lar)}
-  #btnAtualizar{display:flex;align-items:center;gap:6px;border:0;border-radius:999px;
-    background:var(--lar);color:#111;font-weight:700;font-size:15px;padding:10px 16px;cursor:pointer}
+  #btnAtualizar{display:flex;align-items:center;gap:6px;border:0;border-radius:999px;min-height:var(--toque);
+    background:var(--lar);color:#111;font-weight:700;font-size:15px;padding:0 18px;cursor:pointer}
+  #btnAtualizar:hover{filter:brightness(1.08)}
   #btnAtualizar:active{transform:scale(.97)}
+  #btnAtualizar[aria-busy="true"]{opacity:.85;cursor:progress}
   #btnAtualizar svg{width:18px;height:18px}
   #btnAtualizar.girando svg{animation:gira .8s linear infinite}
   @keyframes gira{to{transform:rotate(360deg)}}
@@ -35,21 +45,24 @@
   .ponto.amar{background:var(--amar)} .ponto.verm{background:var(--verm)}
   #hora{color:var(--txt);font-weight:600}
   .ferr{display:flex;gap:8px;margin-top:10px}
-  #busca{flex:1;min-width:0;background:var(--card);border:1px solid var(--linha);border-radius:10px;
-    color:var(--txt);padding:9px 12px;font-size:15px}
-  #ordem{background:var(--card);border:1px solid var(--linha);border-radius:10px;color:var(--txt);
-    padding:9px 8px;font-size:14px}
+  #busca,#ordem{min-height:var(--toque);background:var(--card);border:1px solid var(--linha);border-radius:10px;
+    color:var(--txt);font-size:16px}
+  #busca{flex:1;min-width:0;padding:0 12px}
+  #ordem{padding:0 8px;font-size:15px}
+  #busca::placeholder{color:var(--apagado)}
   .chips{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px;scrollbar-width:none}
-  .chip{flex:none;border:1px solid var(--linha);background:var(--card);color:var(--sub);border-radius:999px;
-    padding:6px 12px;font-size:13px;cursor:pointer}
-  .chip.on{background:#2a1a0d;border-color:var(--lar);color:var(--lar)}
+  .chip{flex:none;min-height:38px;border:1px solid var(--linha);background:var(--card);color:var(--sub);border-radius:999px;
+    padding:0 14px;font-size:14px;cursor:pointer}
+  .chip:hover{color:var(--txt)}
+  .chip[aria-pressed="true"]{background:var(--lar-fundo);border-color:var(--lar);color:var(--lar);font-weight:600}
+  .status .atraso{color:var(--amar);font-weight:600}
+  .status .atraso.verm{color:var(--verm)}
   main{padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
   .resumo{font-size:13px;color:var(--sub);margin:0 2px 10px}
   .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
   .card{display:flex;gap:10px;background:var(--card);border:1px solid var(--linha);border-radius:12px;
     padding:10px;color:inherit;text-decoration:none;position:relative}
   .card:active{border-color:var(--lar)}
-  .card.novo{border-color:var(--verde)}
   .card img,.semimg{width:92px;height:92px;border-radius:9px;object-fit:cover;background:#fff;flex:none}
   .semimg{display:flex;align-items:center;justify-content:center;font-size:30px;background:#222}
   .info{min-width:0;flex:1;display:flex;flex-direction:column}
@@ -59,7 +72,15 @@
   .titulo{font-size:14px;line-height:1.3;margin:4px 0;display:-webkit-box;-webkit-line-clamp:2;
     -webkit-box-orient:vertical;overflow:hidden}
   .preco{font-weight:800;font-size:17px;margin-top:auto}
-  .preco s{color:#777;font-weight:400;font-size:12px;margin-left:4px}
+  .preco s{color:var(--apagado);font-weight:400;font-size:12px;margin-left:4px}
+  .card:hover{border-color:#3d3d44}
+  .carregando{display:flex;flex-direction:column;gap:10px}
+  .esq{height:114px;border-radius:var(--raio);background:linear-gradient(90deg,#18181a,#222226,#18181a);
+    background-size:200% 100%;animation:brilho 1.2s linear infinite}
+  @keyframes brilho{to{background-position:-200% 0}}
+  .erro-tela{text-align:center;padding:36px 12px;color:var(--sub)}
+  .erro-tela button{margin-top:12px;min-height:var(--toque);padding:0 18px;border-radius:999px;border:1px solid var(--lar);
+    background:transparent;color:var(--lar);font-weight:700;font-size:15px;cursor:pointer}
   .st{font-size:12px;color:var(--verde);margin-top:2px}
   .vazio,.aviso{color:var(--sub);text-align:center;padding:30px 10px}
   .aviso{padding:10px;font-size:12px;color:var(--amar)}
@@ -74,32 +95,33 @@
 <header>
   <div class="topo">
     <div class="marca"><b id="qtd">–</b> com 1 vaga</div>
-    <button id="btnAtualizar" aria-label="Atualizar">
+    <button id="btnAtualizar" type="button" aria-busy="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
       Atualizar
     </button>
   </div>
-  <div class="status"><span class="ponto" id="ponto"></span>
-    <span>Produtos atualizados às <span id="hora">–</span> <span id="ha"></span></span></div>
-  <div class="ferr">
-    <input id="busca" type="search" placeholder="Buscar produto…" autocomplete="off">
+  <div class="status"><span class="ponto" id="ponto" aria-hidden="true"></span>
+    <span>Produtos atualizados às <span id="hora">–</span> <span id="ha"></span> <span id="atraso" class="atraso"></span></span></div>
+  <div class="ferr" role="search">
+    <label for="busca" class="so-leitor">Buscar produto</label>
+    <input id="busca" type="search" placeholder="Buscar produto…" autocomplete="off" enterkeyhint="search">
     <select id="ordem" aria-label="Ordenar">
       <option value="novos">Mais novos</option>
       <option value="barato">Menor preço</option>
       <option value="desconto">Maior desconto</option>
     </select>
   </div>
-  <div class="chips" id="chips"></div>
+  <div class="chips" id="chips" role="group" aria-label="Filtrar por site"></div>
 </header>
 
 <main>
   <div id="avisos"></div>
-  <div class="resumo" id="resumo"></div>
-  <div class="grade" id="grade"></div>
+  <div class="resumo" id="resumo" aria-live="polite"></div>
+  <div class="grade" id="grade"><div class="carregando" aria-label="Carregando grupos"><div class="esq"></div><div class="esq"></div><div class="esq"></div></div></div>
   <p class="dica">Os sites são varridos sozinhos a cada poucos minutos. O botão <b>Atualizar</b> busca a lista mais recente.<br>
   Vaga única fecha rápido: se o link abrir "criar grupo", alguém já completou.</p>
 </main>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const DADOS_INICIAIS = /*__DADOS__*/null;
@@ -123,8 +145,11 @@ function status(){
   const ts = dados.atualizado || 0;
   $("hora").textContent = ts ? horaTexto(ts) : "–";
   $("ha").textContent = ts ? `(${tempo(ts)})` : "";
-  const min = (Date.now()/1000 - ts)/60;
-  $("ponto").className = "ponto" + (min > 30 ? " verm" : min > 12 ? " amar" : "");
+  const min = ts ? (Date.now()/1000 - ts)/60 : 0;
+  const nivel = min > 30 ? "verm" : min > 12 ? "amar" : "";
+  $("ponto").className = "ponto " + nivel;
+  $("atraso").className = "atraso " + nivel;
+  $("atraso").textContent = nivel === "verm" ? "· varredura atrasada" : nivel === "amar" ? "· um pouco atrasada" : "";
   document.querySelectorAll(".idade").forEach(e => e.textContent = tempo(+e.dataset.ts));
 }
 
@@ -133,12 +158,19 @@ function chips(){
   if (!sites.includes(filtroSite)) filtroSite = "Todos";
   $("chips").innerHTML = sites.map(s => {
     const n = s === "Todos" ? dados.itens.length : dados.itens.filter(i => i.site === s).length;
-    return `<button class="chip${s===filtroSite?" on":""}" data-s="${esc(s)}">${esc(s)} · ${n}</button>`;
+    return `<button type="button" class="chip" aria-pressed="${s===filtroSite}" data-s="${esc(s)}">${esc(s)} · ${n}</button>`;
   }).join("");
   $("chips").querySelectorAll(".chip").forEach(b => b.onclick = () => { filtroSite = b.dataset.s; render(); });
 }
 
+let falhouCarregar = false;
 function render(){
+  if (!dados.atualizado) {
+    $("grade").innerHTML = falhouCarregar
+      ? `<div class="erro-tela">Não foi possível carregar a lista agora.<br>Confira a internet e tente de novo.<br><button type="button" onclick="atualizar(true)">Tentar de novo</button></div>`
+      : $("grade").innerHTML;
+    status(); return;
+  }
   chips();
   const q = $("busca").value.trim().toLowerCase();
   let lista = dados.itens.filter(i => (filtroSite === "Todos" || i.site === filtroSite) &&
@@ -152,10 +184,10 @@ function render(){
   $("resumo").textContent = (q || filtroSite !== "Todos") ? `${lista.length} de ${dados.itens.length} grupos` : "";
   const agora = Date.now()/1000;
   $("grade").innerHTML = lista.map(i => {
-    const novo = agora - (i.primeiro||0) < 20*60;
-    const img = i.imagem ? `<img src="${esc(i.imagem)}" loading="lazy" alt="" referrerpolicy="no-referrer">` : `<div class="semimg">🛒</div>`;
+    const novo = agora - (i.primeiro||0) < 10*60;
+    const img = i.imagem ? `<img src="${esc(i.imagem)}" loading="lazy" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;semimg&quot;>🛒</div>'">` : `<div class="semimg">🛒</div>`;
     const orig = i.preco_original ? `<s>${esc(i.preco_original)}</s>` : "";
-    return `<a class="card${novo?" novo":""}" href="${esc(i.link||"#")}" target="_blank" rel="noopener">
+    return `<a class="card" href="${esc(i.link||"#")}" target="_blank" rel="noopener">
       ${img}
       <div class="info">
         <div class="linha1"><span class="site">${esc(i.site)}</span>
@@ -174,6 +206,8 @@ function toast(msg){ const t = $("toast"); t.textContent = msg; t.classList.add(
 
 async function atualizar(manual){
   const btn = $("btnAtualizar");
+  if (btn.getAttribute("aria-busy") === "true") return;
+  btn.setAttribute("aria-busy", "true");
   if (manual) btn.classList.add("girando");
   try {
     const r = await fetch("dados.json?t=" + Date.now(), {cache: "no-store"});
@@ -182,11 +216,13 @@ async function atualizar(manual){
     const antes = new Set(dados.itens.map(i => i.link));
     const novos = novo.itens.filter(i => !antes.has(i.link)).length;
     const mudou = novo.atualizado !== dados.atualizado;
-    dados = novo; render();
+    dados = novo; falhouCarregar = false; render();
     if (manual) toast(mudou ? (novos ? `${novos} grupo${novos>1?"s":""} novo${novos>1?"s":""}` : "Lista atualizada") : "Já está na versão mais recente");
   } catch (e) {
-    if (manual) toast("Sem conexão com a lista. Tente de novo.");
+    if (!dados.atualizado) { falhouCarregar = true; render(); }
+    if (manual) toast("Não deu para buscar a lista. Confira a internet e tente de novo.");
   } finally {
+    btn.setAttribute("aria-busy", "false");
     setTimeout(() => btn.classList.remove("girando"), 400);
   }
 }
