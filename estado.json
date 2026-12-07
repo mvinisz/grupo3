@@ -2040,7 +2040,9 @@
   "144915": "https://s.click.aliexpress.com/e/_c4DOQdHx",
   "144902": "https://s.click.aliexpress.com/e/_c3tERvSl",
   "144916": "https://s.click.aliexpress.com/e/_c2v9js1R",
-  "144912": "https://s.click.aliexpress.com/e/_c3KQHGVr"
+  "144912": "https://s.click.aliexpress.com/e/_c3KQHGVr",
+  "144908": "https://s.click.aliexpress.com/e/_c4migpfn",
+  "144907": "https://s.click.aliexpress.com/e/_c3b0jeo5"
  },
  "https://nerdofertas.com/compraemgrupo/api/go/1005012973231082?from=0": {
   "primeiro": 1796318448.629587,
@@ -2180,7 +2182,7 @@
  },
  "https://nerdofertas.com/compraemgrupo/api/go/1005013578774612?from=0": {
   "primeiro": 1796572440.5433521,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://s.click.aliexpress.com/e/_c3DsHWoH": {
   "primeiro": 1796572682.7452505,
@@ -2280,7 +2282,7 @@
  },
  "https://nerdofertas.com/compraemgrupo/api/go/1005012857644301?from=0": {
   "primeiro": 1796587974.822418,
-  "ultimo": 1796685788.390766
+  "ultimo": 1796686388.16661
  },
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DeVFLam1RLzBlUGV3K3ZnL2hiNTkrelRSZ0VEQ3I0Vzl2OFBGWkVGb004QlN2QU8yR2FsRWVBPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DeVFLam1RLzBlUGV3K3ZnL2hiNTkrelRSZ0VEQ3I0Vzl2OFBGWkVGb004QlN2QU8yR2FsRWVBPT0%26shareGroupCode%3DSGC_QlIzem11Nnk%26srcSns%3Dsns_Telegram%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22245740839%26shareId%3D22245740839%26platform%3DAE%26nocache%3D17965829097527583&clickref=po_cQbc9yAAz8kj": {
   "primeiro": 1796587974.822418,
@@ -2426,10 +2428,6 @@
   "primeiro": 1796597421.046282,
   "ultimo": 1796659811.761766
  },
- "https://s.click.aliexpress.com/e/_c3XuFdnP": {
-  "primeiro": 1796597421.046282,
-  "ultimo": 1796599854.6195643
- },
  "https://s.click.aliexpress.com/e/_c3hFKl17": {
   "primeiro": 1796597421.046282,
   "ultimo": 1796601112.655536
@@ -2474,10 +2472,6 @@
   "primeiro": 1796598903.6523387,
   "ultimo": 1796602523.163508
  },
- "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DcW4yQ2JMZHI5WmE3MkJtY3UzZGNsSW82cXZqbTVUT2FxWXpSWjErKzBwOEVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DcW4yQ2JMZHI5WmE3MkJtY3UzZGNsSW82cXZqbTVUT2FxWXpSWjErKzBwOEVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzemg2c2E%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22245884129%26shareId%3D82098114119100840&clickref=po_ZKZYkRUmgVNL": {
-  "primeiro": 1796598903.6523387,
-  "ultimo": 1796599854.6195643
- },
  "https://s.click.aliexpress.com/e/_c3C3GhZx": {
   "primeiro": 1796598903.6523387,
   "ultimo": 1796600332.5211203
@@ -2485,10 +2479,6 @@
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DcW4yQ2JMZHI5WmJkS3VHSTB3SUZsamJoMWRTWURvQVNNd1d3OUhXNi9KWmZhdWJSUUkwUVJnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DcW4yQ2JMZHI5WmJkS3VHSTB3SUZsamJoMWRTWURvQVNNd1d3OUhXNi9KWmZhdWJSUUkwUVJnPT0%26shareGroupCode%3DSGC_QlIzemFuZw%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22245899345%26shareId%3D82098117052403081&clickref=po_dL2TJYrGWC1r": {
   "primeiro": 1796599138.6597943,
   "ultimo": 1796601320.2947516
- },
- "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DcW4yQ2JMZHI5WmFyR3Z2OUtVMVgwcXdVZE9TTHVaNTZrSjBOK1ZBYmhJd0VsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DcW4yQ2JMZHI5WmFyR3Z2OUtVMVgwcXdVZE9TTHVaNTZrSjBOK1ZBYmhJd0VsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzemw1bQ%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22245892943%26shareId%3D82098116133041937&clickref=po_SawND18P2hst": {
-  "primeiro": 1796599138.6597943,
-  "ultimo": 1796599854.6195643
  },
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DNDYwendhcE1sUVBUUGswYzY1VlhIcUpUdlRxZHNNZkJGdUNXUzlGTlRzWmhTRWlDN0dhVGhRPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DNDYwendhcE1sUVBUUGswYzY1VlhIcUpUdlRxZHNNZkJGdUNXUzlGTlRzWmhTRWlDN0dhVGhRPT0%26shareGroupCode%3DSGC_QlIzejE1Z2g%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22249857052%26shareId%3D22249857052%26platform%3DAE%26tt%3DMG&clickref=po_QUFg55TbMUT0": {
   "primeiro": 1796599138.6597943,
@@ -2513,10 +2503,6 @@
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DcW4yQ2JMZHI5Wlp6emRBVFN6amxFZ1JFUHRqei9IYlkrd2RjaUFyTGExOW9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DcW4yQ2JMZHI5Wlp6emRBVFN6amxFZ1JFUHRqei9IYlkrd2RjaUFyTGExOW9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzemJqbnY%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22259942279%26shareId%3D22259942279%26platform%3DAE%26tt%3DMG&clickref=po_VFibnR6ta75P": {
   "primeiro": 1796599376.4876108,
   "ultimo": 1796600091.8926291
- },
- "https://s.click.aliexpress.com/e/_c3aHrHcv": {
-  "primeiro": 1796599376.4876108,
-  "ultimo": 1796599854.6195643
  },
  "https://nerdofertas.com/compraemgrupo/api/go/1005007984329362?from=0": {
   "primeiro": 1796599612.2041168,
@@ -2561,10 +2547,6 @@
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DcW4yQ2JMZHI5WmJkRjZhNEk3cmFUSWJWTm44YTJCOU1WRUVUUDQ0VEtrNVN2QU8yR2FsRWVBPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DcW4yQ2JMZHI5WmJkRjZhNEk3cmFUSWJWTm44YTJCOU1WRUVUUDQ0VEtrNVN2QU8yR2FsRWVBPT0%26shareGroupCode%3DSGC_QlIzemV2dw%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22245912099%26shareId%3D82098117076551812": {
   "primeiro": 1796599854.6195643,
   "ultimo": 1796600332.5211203
- },
- "https://s.click.aliexpress.com/e/_c4X0zGdR": {
-  "primeiro": 1796599854.6195643,
-  "ultimo": 1796599854.6195643
  },
  "https://s.click.aliexpress.com/e/_c43INHct": {
   "primeiro": 1796599854.6195643,
@@ -4752,7 +4734,7 @@
  },
  "https://s.click.aliexpress.com/e/_c3az3mzR": {
   "primeiro": 1796644939.1387928,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://s.click.aliexpress.com/e/_c4nd1ws9": {
   "primeiro": 1796645232.6733155,
@@ -4768,7 +4750,7 @@
  },
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DYU8ySmhGUGQ1YTVCbEMvU2FLUHF0N1kyQzhBVUFWNHZGdUNXUzlGTlRzWmhTRWlDN0dhVGhRPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DYU8ySmhGUGQ1YTVCbEMvU2FLUHF0N1kyQzhBVUFWNHZGdUNXUzlGTlRzWmhTRWlDN0dhVGhRPT0%26shareGroupCode%3DSGC_QlIzejlsczk%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22260193584%26shareId%3D22260193584%26platform%3DAE%26tt%3DMG&clickref=po_CiPom6rFzJAl": {
   "primeiro": 1796645448.6060963,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://s.click.aliexpress.com/e/_c459XSIZ": {
   "primeiro": 1796645448.6060963,
@@ -5372,7 +5354,7 @@
  },
  "https://s.click.aliexpress.com/e/_c3D1hDNF": {
   "primeiro": 1796656888.0154457,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://s.click.aliexpress.com/e/_c4mfsiRj": {
   "primeiro": 1796656888.0154457,
@@ -5420,7 +5402,7 @@
  },
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DbzZVby9kcngyNHJ6Y2hzTmxFZituclkyQzhBVUFWNHZNd1d3OUhXNi9KWmZhdWJSUUkwUVJnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DbzZVby9kcngyNHJ6Y2hzTmxFZituclkyQzhBVUFWNHZNd1d3OUhXNi9KWmZhdWJSUUkwUVJnPT0%26shareGroupCode%3DSGC_QlIzem5ud24%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22257355730%26shareId%3D22257355730%26platform%3DAE%26tt%3DMG&clickref=po_4fNagmsfObna": {
   "primeiro": 1796657368.0472937,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://s.click.aliexpress.com/e/_c34IsEPT": {
   "primeiro": 1796657368.0472937,
@@ -5468,7 +5450,7 @@
  },
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DTmxzR0wrMkFQV1VBMWVxS2wyRkdEWDFBby9EYUh6VFFmNzlveEl6dXdJNVN2QU8yR2FsRWVBPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DTmxzR0wrMkFQV1VBMWVxS2wyRkdEWDFBby9EYUh6VFFmNzlveEl6dXdJNVN2QU8yR2FsRWVBPT0%26shareGroupCode%3DSGC_QlIzejN5cTA%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22260039832%26shareId%3D82098117116256745": {
   "primeiro": 1796658087.367077,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://s.click.aliexpress.com/e/_c3u3CV3f": {
   "primeiro": 1796658087.367077,
@@ -5476,7 +5458,7 @@
  },
  "https://s.click.aliexpress.com/e/_c3R9mt9T": {
   "primeiro": 1796658327.0251026,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://s.click.aliexpress.com/e/_c3dLklRB": {
   "primeiro": 1796658327.0251026,
@@ -5540,7 +5522,7 @@
  },
  "https://s.click.aliexpress.com/e/_c4cyjt2V": {
   "primeiro": 1796659095.6283312,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://s.click.aliexpress.com/e/_c4EdIitB": {
   "primeiro": 1796659095.6283312,
@@ -5592,7 +5574,7 @@
  },
  "https://s.click.aliexpress.com/e/_c4l5pvAz": {
   "primeiro": 1796659811.761766,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DMVJQMHNVYTcybEIxTVZYcU1Pb05oVEgySjJVL3QyR1RQSCtLaHZHdkFjZ0VsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DMVJQMHNVYTcybEIxTVZYcU1Pb05oVEgySjJVL3QyR1RQSCtLaHZHdkFjZ0VsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzem9pajE%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22257318975%26shareId%3D22257318975%26platform%3DAE%26tt%3DMG&clickref=po_1lQb1miaLb87": {
   "primeiro": 1796660047.1851192,
@@ -5604,7 +5586,7 @@
  },
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DbzZVby9kcngyNHIyaUk5clJFVjhRUVp0b1dnb1B3Q1Z4S25qVXhqV3QzVUZWR0phL0VQb1dnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DbzZVby9kcngyNHIyaUk5clJFVjhRUVp0b1dnb1B3Q1Z4S25qVXhqV3QzVUZWR0phL0VQb1dnPT0%26shareGroupCode%3DSGC_QlIzenVjcW4%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22246341780%26shareId%3D82098119093805721&clickref=po_LbkG9Tdg3Bis": {
   "primeiro": 1796660293.1100347,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://s.click.aliexpress.com/e/_c3tKoBIl": {
   "primeiro": 1796660293.1100347,
@@ -6052,11 +6034,11 @@
  },
  "https://s.click.aliexpress.com/e/_c3qNXIEp": {
   "primeiro": 1796669299.6858177,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DbzZVby9kcngyNHE2TFB6WVZPZWFZSFBVQkc0aGdGZ1duM09QVmIvUGRua0VsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DbzZVby9kcngyNHE2TFB6WVZPZWFZSFBVQkc0aGdGZ1duM09QVmIvUGRua0VsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzemxleW8%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22257392591%26shareId%3D22257392591%26platform%3DAE%26tt%3DMG&clickref=po_ZH07Rn0Dn2GA": {
   "primeiro": 1796669538.7555082,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DbzZVby9kcngyNG9oZmdHOHFoUzd2RW03Y0llRTRFbGRyZVhISGFVQXY1cFN2QU8yR2FsRWVBPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DbzZVby9kcngyNG9oZmdHOHFoUzd2RW03Y0llRTRFbGRyZVhISGFVQXY1cFN2QU8yR2FsRWVBPT0%26shareGroupCode%3DSGC_QlIzenh3Zg%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22257335742%26shareId%3D22257335742%26platform%3DAE%26tt%3DMG&clickref=po_imxoA5gr9YTb": {
   "primeiro": 1796669781.825043,
@@ -6136,7 +6118,7 @@
  },
  "https://s.click.aliexpress.com/e/_c4EQYQlR": {
   "primeiro": 1796670499.3471055,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DMGk5Q1JQcVRDSzFWTURya1RvL3hYNDIxbkZOMzkraWI4U1RKVU52di9oWUVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DMGk5Q1JQcVRDSzFWTURya1RvL3hYNDIxbkZOMzkraWI4U1RKVU52di9oWUVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzenprMg%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22246396961%26shareId%3D22246396961%26platform%3DAE%26tt%3DMG&clickref=po_sDvPWZwry6VA": {
   "primeiro": 1796670742.5032587,
@@ -6148,7 +6130,7 @@
  },
  "https://s.click.aliexpress.com/e/_c3SPjvY1": {
   "primeiro": 1796670742.5032587,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://s.click.aliexpress.com/e/_c3PNcsPL": {
   "primeiro": 1796670983.7256057,
@@ -6248,7 +6230,7 @@
  },
  "https://s.click.aliexpress.com/e/_c4MoAU5r": {
   "primeiro": 1796673682.0078304,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://s.click.aliexpress.com/e/_c35W88G5": {
   "primeiro": 1796673682.0078304,
@@ -6428,7 +6410,7 @@
  },
  "https://s.click.aliexpress.com/e/_c4oFKiFj": {
   "primeiro": 1796679015.5075097,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://s.click.aliexpress.com/e/_c4otTAXT": {
   "primeiro": 1796679015.5075097,
@@ -6468,7 +6450,7 @@
  },
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DRXhkU0V1VHBBdDFhWmRjRllvSWQ0SzdtemJtd2FpY1ZlRW55MlIzYWNzZ0VsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DRXhkU0V1VHBBdDFhWmRjRllvSWQ0SzdtemJtd2FpY1ZlRW55MlIzYWNzZ0VsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzenl2cjE%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22246576063%26shareId%3D22246576063%26platform%3DAE%26tt%3DMG&clickref=po_GbdXiLYDJVEW": {
   "primeiro": 1796682944.939955,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DRXhkU0V1VHBBdDB6S25CdjR6WXc5TzIrK25aSXRUNE1oVm5FcEY2VlZVRUZWR0phL0VQb1dnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DRXhkU0V1VHBBdDB6S25CdjR6WXc5TzIrK25aSXRUNE1oVm5FcEY2VlZVRUZWR0phL0VQb1dnPT0%26shareGroupCode%3DSGC_QlIzem1xcGE%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22250890688%26shareId%3D22250890688%26platform%3DAE%26tt%3DMG&clickref=po_VRvWRom5CQmo": {
   "primeiro": 1796682944.939955,
@@ -6476,7 +6458,7 @@
  },
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DRXhkU0V1VHBBdDNsMHY1ZVlUdGlCSTRyWW5nblBoNDFKMDZqNU11cDVBUUZWR0phL0VQb1dnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DRXhkU0V1VHBBdDNsMHY1ZVlUdGlCSTRyWW5nblBoNDFKMDZqNU11cDVBUUZWR0phL0VQb1dnPT0%26shareGroupCode%3DSGC_QlIzemlvZDk%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22246563307%26shareId%3D22246563307%26platform%3DAE%26tt%3DMG&clickref=po_fh4UFMcygn2c": {
   "primeiro": 1796682944.939955,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DRXhkU0V1VHBBdDNGMjNPSS8xMFRpRjdxSlY5RFNQL3BpZHRjT1c4M0FweFN2QU8yR2FsRWVBPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DRXhkU0V1VHBBdDNGMjNPSS8xMFRpRjdxSlY5RFNQL3BpZHRjT1c4M0FweFN2QU8yR2FsRWVBPT0%26shareGroupCode%3DSGC_QlIzemQ1dQ%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22246529675%26shareId%3D22246529675%26platform%3DAE%26tt%3DMG&clickref=po_IHX3SDUTmHpB": {
   "primeiro": 1796682944.939955,
@@ -6488,7 +6470,7 @@
  },
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DMGk5Q1JQcVRDSzNXVlZ3TkRaT1M3aXFOaERuM0FnbU9sdUN5cnZGN0xKVlN2QU8yR2FsRWVBPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DMGk5Q1JQcVRDSzNXVlZ3TkRaT1M3aXFOaERuM0FnbU9sdUN5cnZGN0xKVlN2QU8yR2FsRWVBPT0%26shareGroupCode%3DSGC_QlIzenYzaA%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22257415749%26shareId%3D22257415749%26platform%3DAE%26tt%3DMG&clickref=po_BUUEZeNnQqRO": {
   "primeiro": 1796682944.939955,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://s.click.aliexpress.com/e/_c4OttPyt": {
   "primeiro": 1796682944.939955,
@@ -6524,7 +6506,7 @@
  },
  "https://s.click.aliexpress.com/e/_c3ocJUPj": {
   "primeiro": 1796682944.939955,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://s.click.aliexpress.com/e/_c3dilhrf": {
   "primeiro": 1796682944.939955,
@@ -6532,7 +6514,7 @@
  },
  "https://s.click.aliexpress.com/e/_c2IWhlA9": {
   "primeiro": 1796682944.939955,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://nerdofertas.com/compraemgrupo/api/go/1005013608781697?from=0": {
   "primeiro": 1796683151.9629152,
@@ -6596,11 +6578,11 @@
  },
  "https://nerdofertas.com/compraemgrupo/api/go/1005012883843806?from=0": {
   "primeiro": 1796684342.8054094,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://nerdofertas.com/compraemgrupo/api/go/1005008148860952?from=0": {
   "primeiro": 1796684342.8054094,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DTWlGVXBOQ21kWDZTYkViOThJcnNwV3RYVTVLL3l3TTFtSDJxanl0UWNxb0ZWR0phL0VQb1dnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DTWlGVXBOQ21kWDZTYkViOThJcnNwV3RYVTVLL3l3TTFtSDJxanl0UWNxb0ZWR0phL0VQb1dnPT0%26shareGroupCode%3DSGC_QlIzem44Yw%26srcSns%3Dsns_Gmail%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22246613785%26shareId%3D22246613785%26platform%3DAE%26tt%3DMG&clickref=po_ToXCzqjLYhRd": {
   "primeiro": 1796684342.8054094,
@@ -6616,7 +6598,7 @@
  },
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DTHM3ckMyUEsrWjlIMWY4WkxDeDdlK01qaGlwZElINnVmbE9JUFhvL2ovdG9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DTHM3ckMyUEsrWjlIMWY4WkxDeDdlK01qaGlwZElINnVmbE9JUFhvL2ovdG9wQ3p6UjNuN2JsT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzejMwc20%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22250546733%26shareId%3D82098113816938474&clickref=po_nAtV2Wx3Oiyp": {
   "primeiro": 1796684590.6889544,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://s.click.aliexpress.com/e/_c4bPETLR": {
   "primeiro": 1796684590.6889544,
@@ -6640,7 +6622,7 @@
  },
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DTWlGVXBOQ21kWDRVU3Q4UjVZdWZHZXpFNGJxK0g4MXBhcnQ2S0VMR0dMaGhTRWlDN0dhVGhRPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dorderlistshare%26businessCode%3Dguide%26spreadCode%3DTWlGVXBOQ21kWDRVU3Q4UjVZdWZHZXpFNGJxK0g4MXBhcnQ2S0VMR0dMaGhTRWlDN0dhVGhRPT0%26shareGroupCode%3DSGC_QlIzemNra2s%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22260665414%26shareId%3D22260665414%26platform%3DAE%26tt%3DMG&clickref=po_cui0VVnTU9Ix": {
   "primeiro": 1796684822.481562,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://s.click.aliexpress.com/e/_c3np5eOh": {
   "primeiro": 1796684822.481562,
@@ -6648,7 +6630,7 @@
  },
  "https://nerdofertas.com/compraemgrupo/api/go/1005010120240321?from=0": {
   "primeiro": 1796685064.4543948,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DTWlGVXBOQ21kWDRnOWpidStNNTFqQzdLVUdoTDlyK1NrSjBOK1ZBYmhJd0VsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DTWlGVXBOQ21kWDRnOWpidStNNTFqQzdLVUdoTDlyK1NrSjBOK1ZBYmhJd0VsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzemM3MnY%26srcSns%3Dsns_Telegram%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22250953811%26shareId%3D22250953811%26platform%3DAE%26tt%3DMG&clickref=po_jgDXzfdpDUPG": {
   "primeiro": 1796685064.4543948,
@@ -6672,11 +6654,11 @@
  },
  "https://s.click.aliexpress.com/e/_c3p72h3r": {
   "primeiro": 1796685308.4602296,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://s.click.aliexpress.com/e/_c3ORSPwl": {
   "primeiro": 1796685308.4602296,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DRXhkU0V1VHBBdDIyZ0tQQVVSV1FJa2lzUnI3SEM3Uk1XZThKL1UvSWJqc0VsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DRXhkU0V1VHBBdDIyZ0tQQVVSV1FJa2lzUnI3SEM3Uk1XZThKL1UvSWJqc0VsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzenRtczA%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22257586974%26shareId%3D82098113873342161": {
   "primeiro": 1796685550.0499723,
@@ -6684,7 +6666,7 @@
  },
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DTWlGVXBOQ21kWDRxWlZwQ1ZRV21iR01MeGxZRFJqcGpUb0YyYkFwYk05Y0ZWR0phL0VQb1dnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DTWlGVXBOQ21kWDRxWlZwQ1ZRV21iR01MeGxZRFJqcGpUb0YyYkFwYk05Y0ZWR0phL0VQb1dnPT0%26shareGroupCode%3DSGC_QlIzejN5aw%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22260695916%26shareId%3D82098113516656171&clickref=po_AYIRICWpsIL0": {
   "primeiro": 1796685550.0499723,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DTWlGVXBOQ21kWDZZS1R5U1BQcWZrWURwY0RWNWxMVmxwemhOWHRTQkFGUUVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DTWlGVXBOQ21kWDZZS1R5U1BQcWZrWURwY0RWNWxMVmxwemhOWHRTQkFGUUVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzenhxZHE%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22246623364%26shareId%3D82098112098743494": {
   "primeiro": 1796685550.0499723,
@@ -6692,7 +6674,7 @@
  },
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DTWlGVXBOQ21kWDVZUnBZZGg5NUR6OVU5ODZIeERGejJFSzh1eGh1RCs3d0VsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DTWlGVXBOQ21kWDVZUnBZZGg5NUR6OVU5ODZIeERGejJFSzh1eGh1RCs3d0VsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzeng3eno%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22246620182%26shareId%3D22246620182%26platform%3DAE%26tt%3DMG&clickref=po_7344HDIVcM5B": {
   "primeiro": 1796685550.0499723,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://s.click.aliexpress.com/e/_c40Xr3SH": {
   "primeiro": 1796685550.0499723,
@@ -6716,30 +6698,50 @@
  },
  "https://s.click.aliexpress.com/e/_c3tERvSl": {
   "primeiro": 1796685788.390766,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://nerdofertas.com/compraemgrupo/api/go/1005011772394007?from=0": {
   "primeiro": 1796686027.0492764,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DTWlGVXBOQ21kWDVMTlNNdjBuN0hHcTlLMUdVbStYb3NQZnJXempvbVV5UUVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DTWlGVXBOQ21kWDVMTlNNdjBuN0hHcTlLMUdVbStYb3NQZnJXempvbVV5UUVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzejJkZXU%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22250961993%26shareId%3D82098116141525570": {
   "primeiro": 1796686027.0492764,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DTWlGVXBOQ21kWDZHclZGN3lBam5vZ1dDNHZOcnhFcVJIcVFxaG9JU2NnWUVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DTWlGVXBOQ21kWDZHclZGN3lBam5vZ1dDNHZOcnhFcVJIcVFxaG9JU2NnWUVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzemV4ZzI%26srcSns%3Dsns_Copy%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22246643385%26shareId%3D22246643385%26platform%3DAE%26tt%3DMG": {
   "primeiro": 1796686027.0492764,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DRXhkU0V1VHBBdDIyZ0tQQVVSV1FJa2lzUnI3SEM3Uk1XZThKL1UvSWJqc0VsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DRXhkU0V1VHBBdDIyZ0tQQVVSV1FJa2lzUnI3SEM3Uk1XZThKL1UvSWJqc0VsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzenRtczA%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22257586974%26shareId%3D82098113873342161&clickref=po_1VP9QCeaYyBM": {
   "primeiro": 1796686027.0492764,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://s.click.aliexpress.com/e/_c2v9js1R": {
   "primeiro": 1796686027.0492764,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
  },
  "https://s.click.aliexpress.com/e/_c3KQHGVr": {
   "primeiro": 1796686027.0492764,
-  "ultimo": 1796686027.0492764
+  "ultimo": 1796686388.16661
+ },
+ "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DTWlGVXBOQ21kWDZ6RExEQ29LYmhPUUZlSUNPT1V3eFBhQzNPUzFUUS83TmZhdWJSUUkwUVJnPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DTWlGVXBOQ21kWDZ6RExEQ29LYmhPUUZlSUNPT1V3eFBhQzNPUzFUUS83TmZhdWJSUUkwUVJnPT0%26shareGroupCode%3DSGC_QlIzem1nbHI%26srcSns%3Dsns_WhatsApp%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22257673349%26shareId%3D82098116512378462&clickref=po_Lg1IGMoqoz2S": {
+  "primeiro": 1796686388.16661,
+  "ultimo": 1796686388.16661
+ },
+ "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DTWlGVXBOQ21kWDdVNHZaYzU4UXVaelRSZ0VEQ3I0Vzl2OFBGWkVGb004QlN2QU8yR2FsRWVBPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DTWlGVXBOQ21kWDdVNHZaYzU4UXVaelRSZ0VEQ3I0Vzl2OFBGWkVGb004QlN2QU8yR2FsRWVBPT0%26shareGroupCode%3DSGC_QlIzejdvMHM%26srcSns%3Dsns_Telegram%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22257675676%26shareId%3D22257675676%26platform%3DAE%26nocache%3D17966848745882896&clickref=po_Yc19ihHA53ME": {
+  "primeiro": 1796686388.16661,
+  "ultimo": 1796686388.16661
+ },
+ "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DMVJQMHNVYTcybERabndLZVZUMUtQUS9rd2hPMDhobzNySzNCcWU2QXRFUUVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3Dordershare%26businessCode%3Dguide%26spreadCode%3DMVJQMHNVYTcybERabndLZVZUMUtQUS9rd2hPMDhobzNySzNCcWU2QXRFUUVsR3Zpc0lTQi9WT0s1MU1hdTAyWg%26shareGroupCode%3DSGC_QlIzenkwOGM%26srcSns%3Dsns_Telegram%26pha_manifest%3Dssr%26bizType%3Dsharegroup%26businessType%3Dsharegroup%26social_params%3D22246272024%26shareId%3D22246272024%26platform%3DAE%26tt%3DMG&clickref=po_GgaonBq5Xfaf": {
+  "primeiro": 1796686388.16661,
+  "ultimo": 1796686388.16661
+ },
+ "https://s.click.aliexpress.com/e/_c3b0jeo5": {
+  "primeiro": 1796686388.16661,
+  "ultimo": 1796686388.16661
+ },
+ "https://s.click.aliexpress.com/e/_c4migpfn": {
+  "primeiro": 1796686388.16661,
+  "ultimo": 1796686388.16661
  }
 }
