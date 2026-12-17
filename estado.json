@@ -2955,7 +2955,9 @@
   "148381": "https://s.click.aliexpress.com/e/_c3OkXByZ",
   "148387": "https://s.click.aliexpress.com/e/_c3nSZ4bT",
   "148374": "https://s.click.aliexpress.com/e/_c45slnIz",
-  "148388": "https://s.click.aliexpress.com/e/_c4KVCckz"
+  "148388": "https://s.click.aliexpress.com/e/_c4KVCckz",
+  "148375": "https://s.click.aliexpress.com/e/_c3EKKHiV",
+  "148370": "https://s.click.aliexpress.com/e/_c3GkOVpT"
  },
  "https://nerdofertas.com/compraemgrupo/api/go/1005013539119071?from=0": {
   "primeiro": 1797203179.034311,
@@ -3061,10 +3063,6 @@
   "primeiro": 1797443547.5840366,
   "ultimo": 1797525285.4338014
  },
- "https://s.click.aliexpress.com/e/_c3hK45tn": {
-  "primeiro": 1797443547.5840366,
-  "ultimo": 1797460368.8471048
- },
  "https://s.click.aliexpress.com/e/_c37E1KXP": {
   "primeiro": 1797445707.7179656,
   "ultimo": 1797513353.9503706
@@ -3156,10 +3154,6 @@
  "https://nerdofertas.com/compraemgrupo/api/go/1005011997345010?from=0": {
   "primeiro": 1797460127.7724538,
   "ultimo": 1797462047.4977334
- },
- "https://s.click.aliexpress.com/e/_c3ESln73": {
-  "primeiro": 1797460368.8471048,
-  "ultimo": 1797460368.8471048
  },
  "https://s.click.aliexpress.com/e/_c4D0jlzf": {
   "primeiro": 1797460608.8381503,
@@ -3435,7 +3429,7 @@
  },
  "https://s.click.aliexpress.com/e/_c4Epzwk1": {
   "primeiro": 1797474640.581244,
-  "ultimo": 1797546555.8049302
+  "ultimo": 1797546799.5122063
  },
  "https://s.click.aliexpress.com/e/_c39ZL5Cz": {
   "primeiro": 1797474640.581244,
@@ -3495,7 +3489,7 @@
  },
  "https://nerdofertas.com/compraemgrupo/api/go/1005008357913212?from=0": {
   "primeiro": 1797478285.463007,
-  "ultimo": 1797546317.4476535
+  "ultimo": 1797546799.5122063
  },
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DRStac0YycHRNbVZlRXI0OWRpNXl0YVZkajFnd1JOQy9pZHRjT1c4M0FweFN2QU8yR2FsRWVBPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DRStac0YycHRNbVZlRXI0OWRpNXl0YVZkajFnd1JOQy9pZHRjT1c4M0FweFN2QU8yR2FsRWVBPT0%26shareGroupCode%3DSGC_QlIzenB1OQ%26srcSns%3Dsns_Telegram%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22263674177%26shareId%3D22263674177%26platform%3DAE%26tt%3DMG&clickref=po_DZYW8n1wrKYY": {
   "primeiro": 1797478766.559607,
@@ -3843,7 +3837,7 @@
  },
  "https://s.click.aliexpress.com/e/_c2J1ua0h": {
   "primeiro": 1797525285.4338014,
-  "ultimo": 1797546555.8049302
+  "ultimo": 1797546799.5122063
  },
  "https://nerdofertas.com/compraemgrupo/api/go/1005012354975366?from=0": {
   "primeiro": 1797525517.193725,
@@ -3943,7 +3937,7 @@
  },
  "https://s.click.aliexpress.com/e/_c3Y7JdWD": {
   "primeiro": 1797531130.7403498,
-  "ultimo": 1797546555.8049302
+  "ultimo": 1797546799.5122063
  },
  "https://s.click.aliexpress.com/e/_c4PuzjiD": {
   "primeiro": 1797531362.7453318,
@@ -4007,7 +4001,7 @@
  },
  "https://s.click.aliexpress.com/e/_c3wt2rWt": {
   "primeiro": 1797534838.0781076,
-  "ultimo": 1797546555.8049302
+  "ultimo": 1797546799.5122063
  },
  "https://s.click.aliexpress.com/e/_c3xY8aFr": {
   "primeiro": 1797535078.1696434,
@@ -4015,7 +4009,7 @@
  },
  "https://nerdofertas.com/compraemgrupo/api/go/1005013389748986?from=0": {
   "primeiro": 1797535558.4517224,
-  "ultimo": 1797546555.8049302
+  "ultimo": 1797546799.5122063
  },
  "https://nerdofertas.com/compraemgrupo/api/go/1005012488412733?from=0": {
   "primeiro": 1797535558.4517224,
@@ -4043,7 +4037,7 @@
  },
  "https://nerdofertas.com/compraemgrupo/api/go/1005009828161174?from=0": {
   "primeiro": 1797538289.9910533,
-  "ultimo": 1797546555.8049302
+  "ultimo": 1797546799.5122063
  },
  "https://s.click.aliexpress.com/e/_c2uTvzYt": {
   "primeiro": 1797538289.9910533,
@@ -4059,11 +4053,11 @@
  },
  "https://s.click.aliexpress.com/e/_c4lnuEid": {
   "primeiro": 1797538531.94796,
-  "ultimo": 1797546555.8049302
+  "ultimo": 1797546799.5122063
  },
  "https://nerdofertas.com/compraemgrupo/api/go/1005013591443351?from=0": {
   "primeiro": 1797538768.6880546,
-  "ultimo": 1797546317.4476535
+  "ultimo": 1797546799.5122063
  },
  "https://nerdofertas.com/compraemgrupo/api/go/1005012137523206?from=0": {
   "primeiro": 1797539249.0191348,
@@ -4103,7 +4097,7 @@
  },
  "https://nerdofertas.com/compraemgrupo/api/go/1005012858045219?from=0": {
   "primeiro": 1797542139.6957667,
-  "ultimo": 1797546555.8049302
+  "ultimo": 1797546799.5122063
  },
  "https://s.click.aliexpress.com/e/_c43QKwwH": {
   "primeiro": 1797542861.6618445,
@@ -4119,7 +4113,7 @@
  },
  "https://s.click.aliexpress.com/e/_c4CUcz37": {
   "primeiro": 1797543821.6936984,
-  "ultimo": 1797546555.8049302
+  "ultimo": 1797546799.5122063
  },
  "https://www.awin1.com/cread.php?awinmid=18879&awinaffid=2927307&ued=https%3A%2F%2Fwww.aliexpress.com%2Fssr%2F300000777%2FwjBQstd82G%3FinvitationCode%3DUGFVNEhaNGJwNXdZV29xc0JCM3FBVmR3ZzdIaVVTcHVkWllwbTR4L2owTlN2QU8yR2FsRWVBPT0%26disableNav%3DYES%26_immersiveMode%3Dtrue%26spreadType%3DM2AGroupbuy%26businessCode%3Dguide%26spreadCode%3DUGFVNEhaNGJwNXdZV29xc0JCM3FBVmR3ZzdIaVVTcHVkWllwbTR4L2owTlN2QU8yR2FsRWVBPT0%26shareGroupCode%3DSGC_QlIzejRwaGw%26srcSns%3Dcom.whatsapp.w4b%26pha_manifest%3Dssr%26bizType%3DSpainM2A%26businessType%3DSpainM2A%26social_params%3D22266723004%26shareId%3D82098117281325581&clickref=po_wOwJTV3n1FgE": {
   "primeiro": 1797544059.4844432,
@@ -4135,7 +4129,7 @@
  },
  "https://s.click.aliexpress.com/e/_c2RdUKT3": {
   "primeiro": 1797544543.329776,
-  "ultimo": 1797546555.8049302
+  "ultimo": 1797546799.5122063
  },
  "https://s.click.aliexpress.com/e/_c4ofhEaN": {
   "primeiro": 1797544543.329776,
@@ -4143,7 +4137,7 @@
  },
  "https://nerdofertas.com/compraemgrupo/api/go/1005010754575446?from=0": {
   "primeiro": 1797544881.8217354,
-  "ultimo": 1797546555.8049302
+  "ultimo": 1797546799.5122063
  },
  "https://nerdofertas.com/compraemgrupo/api/go/1005012851735824?from=0": {
   "primeiro": 1797544881.8217354,
@@ -4151,7 +4145,7 @@
  },
  "https://s.click.aliexpress.com/e/_c3CfDCcH": {
   "primeiro": 1797545118.7119129,
-  "ultimo": 1797546555.8049302
+  "ultimo": 1797546799.5122063
  },
  "https://s.click.aliexpress.com/e/_c3OkXByZ": {
   "primeiro": 1797545118.7119129,
@@ -4171,10 +4165,22 @@
  },
  "https://s.click.aliexpress.com/e/_c4KVCckz": {
   "primeiro": 1797546317.4476535,
-  "ultimo": 1797546555.8049302
+  "ultimo": 1797546799.5122063
  },
  "https://nerdofertas.com/compraemgrupo/api/go/1005008464589910?from=0": {
   "primeiro": 1797546555.8049302,
   "ultimo": 1797546555.8049302
+ },
+ "https://nerdofertas.com/compraemgrupo/api/go/1005013538903619?from=0": {
+  "primeiro": 1797546799.5122063,
+  "ultimo": 1797546799.5122063
+ },
+ "https://s.click.aliexpress.com/e/_c3EKKHiV": {
+  "primeiro": 1797546799.5122063,
+  "ultimo": 1797546799.5122063
+ },
+ "https://s.click.aliexpress.com/e/_c3GkOVpT": {
+  "primeiro": 1797546799.5122063,
+  "ultimo": 1797546799.5122063
  }
 }
